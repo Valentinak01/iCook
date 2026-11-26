@@ -5,6 +5,7 @@ import ImageFramer from '../components/ImageFramer.jsx';
 import { CategoryTag, EmptyState, LoadingState, PageHeader, Stepper } from '../components/ui.jsx';
 import { Link, navigate, setNavigationBlocker } from '../router.jsx';
 import { useStore } from '../store.jsx';
+import { useAuth, usePermissions } from '../lib/auth.jsx';
 import { ALLERGENS, DIFFICULTIES, capitalize, UNITS, formatMinutes, frameStyle, isSimilarTitle, parseAmount, parseIngredientLine, resizeImage, uid } from '../utils.js';
 
 const emptyIngredient = () => ({ id: uid(), amountText: '', unit: 'g', name: '' });
@@ -59,6 +60,8 @@ function Section({ number, title, hint, children }) {
 export default function RecipeFormPage({ id }) {
   const { recipes, categories, addRecipe, updateRecipe, toast, loading } = useStore();
   const existing = id ? recipes.find((r) => r.id === id) : null;
+  const { ready } = useAuth();
+  const { canCreate, canEdit } = usePermissions();
 
   const initial = useMemo(() => toForm(existing), [id, !!existing]);
   const [form, setForm] = useState(initial);
@@ -101,6 +104,31 @@ export default function RecipeFormPage({ id }) {
   if (id && !existing) {
     if (loading) return <div className="page"><LoadingState /></div>;
     return <div className="page"><EmptyState icon="alert" title="Rezept nicht gefunden" action={<Link to="/rezepte" className="btn btn-primary">Zur Übersicht</Link>} /></div>;
+  }
+  if (!ready) return <div className="page"><LoadingState text="Einen Moment …" /></div>;
+  if (!existing && !canCreate) {
+    return (
+      <div className="page">
+        <EmptyState
+          icon="lock"
+          title="Bitte melde dich an"
+          text="Rezepte erstellen können nur angemeldete Köche. Deine Rezepte sehen dann du und deine bestätigten Follower."
+          action={<Link to="/anmelden" className="btn btn-primary"><Icon name="user" size={17} /> Anmelden oder registrieren</Link>}
+        />
+      </div>
+    );
+  }
+  if (existing && !canEdit(existing)) {
+    return (
+      <div className="page">
+        <EmptyState
+          icon="lock"
+          title="Nur eigene Rezepte bearbeiten"
+          text="Dieses Rezept gehört jemand anderem. Mit „Duplizieren“ kannst du eine eigene Kopie anlegen und diese anpassen."
+          action={<Link to={`/rezept/${existing.id}`} className="btn btn-primary">Zum Rezept</Link>}
+        />
+      </div>
+    );
   }
 
   const set = (key, value) => {

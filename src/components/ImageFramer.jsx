@@ -10,7 +10,7 @@ const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 // Bildausschnitt wählen: ziehen zum Verschieben, Regler/Mausrad/zwei Finger zum Zoomen.
 // Gespeichert wird nur ein Fokuspunkt (x/y in %) und der Zoom – so passt der Ausschnitt
 // auf breiten wie auf schmalen Bildschirmen.
-export default function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 0, title = 'Bildausschnitt anpassen', onSave, onCancel }) {
+export default function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 0, round = false, wide = true, title = 'Bildausschnitt anpassen', onSave, onCancel }) {
   const [frame, setFrame] = useState({ ...DEFAULT_FRAME, ...initial });
   const [dragging, setDragging] = useState(false);
   const boxRef = useRef(null);
@@ -93,7 +93,7 @@ export default function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 
     <Modal
       title={title}
       onClose={onCancel}
-      wide
+      wide={wide}
       footer={
         <>
           <button className="btn btn-ghost" onClick={onCancel}>Abbrechen</button>
@@ -105,7 +105,7 @@ export default function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 
     >
       <div
         ref={boxRef}
-        className={`framer-box ${dragging ? 'dragging' : ''}`}
+        className={`framer-box ${round ? 'round' : ''} ${dragging ? 'dragging' : ''}`}
         style={{ aspectRatio: aspect }}
         tabIndex={0}
         aria-label="Bildausschnitt. Mit den Pfeiltasten verschieben, mit Plus und Minus zoomen."

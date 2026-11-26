@@ -3,7 +3,8 @@ import { useEffect, useState } from 'react';
 // Minimaler Hash-Router (#/pfad?query) – funktioniert ohne Server-Konfiguration.
 
 function readLocation() {
-  const raw = window.location.hash.replace(/^#/, '') || '/';
+  let raw = window.location.hash.replace(/^#/, '') || '/';
+  if (!raw.startsWith('/')) raw = '/';
   const [path, qs = ''] = raw.split('?');
   return { path: path || '/', query: new URLSearchParams(qs), raw };
 }

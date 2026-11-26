@@ -16,6 +16,8 @@ ORDER = [
     "lib/remote.js",
     "store.jsx",
     "router.jsx",
+    "lib/auth.jsx",
+    "lib/profiles.jsx",
     "components/Icon.jsx",
     "components/ui.jsx",
     "components/ImageFramer.jsx",
@@ -30,6 +32,11 @@ ORDER = [
     "pages/CookingModePage.jsx",
     "pages/RecipeFormPage.jsx",
     "pages/SettingsPage.jsx",
+    "pages/AuthPage.jsx",
+    "pages/AccountPage.jsx",
+    "pages/ProfilePage.jsx",
+    "pages/ProfileEditPage.jsx",
+    "pages/UsersPage.jsx",
     "App.jsx",
 ]
 

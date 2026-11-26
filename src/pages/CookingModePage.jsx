@@ -3,11 +3,13 @@ import Icon from '../components/Icon.jsx';
 import { LoadingState, Stars } from '../components/ui.jsx';
 import { navigate, previousPath } from '../router.jsx';
 import { useStore } from '../store.jsx';
+import { usePermissions } from '../lib/auth.jsx';
 import { prettyAmount, scaledAmount } from '../utils.js';
 
 // Ablenkungsfreie Schritt-für-Schritt-Ansicht mit großer Schrift
 export default function CookingModePage({ id, query }) {
   const { recipes, settings, updateRecipe, toast, loading } = useStore();
+  const { canEdit } = usePermissions();
   const recipe = recipes.find((r) => r.id === id);
   const servings = Number(query.get('portionen')) || recipe?.servings || 1;
   const [step, setStep] = useState(0);
@@ -98,8 +100,12 @@ export default function CookingModePage({ id, query }) {
             <div className="cook-done">
               <div className="cook-done-emoji">🎉</div>
               <h2>Guten Appetit!</h2>
-              <p className="muted">Wie ist es geworden?</p>
-              <Stars value={recipe.rating || 0} size={32} onChange={(v) => { updateRecipe(recipe.id, { rating: v }); toast('Bewertung gespeichert'); }} />
+              {canEdit(recipe) && (
+                <>
+                  <p className="muted">Wie ist es geworden?</p>
+                  <Stars value={recipe.rating || 0} size={32} onChange={(v) => { updateRecipe(recipe.id, { rating: v }); toast('Bewertung gespeichert'); }} />
+                </>
+              )}
               <button className="btn btn-primary" onClick={exit}>Zurück zum Rezept</button>
             </div>
           )}

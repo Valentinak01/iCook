@@ -160,6 +160,31 @@ export function frameStyle(frame) {
   return { objectPosition: pos, transformOrigin: pos, '--zoom': f.zoom };
 }
 
+// Gewählten Ausschnitt (Fokuspunkt + Zoom wie im ImageFramer) als quadratisches JPEG – für Profilbilder.
+// Rechnet genau wie object-fit: cover + object-position + scale() um denselben Punkt.
+export function cropImage(src, frame, size = 360) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const f = { ...DEFAULT_FRAME, ...frame };
+      const cover = Math.max(size / img.width, size / img.height);
+      const w = img.width * cover;
+      const h = img.height * cover;
+      const ox = ((size - w) * f.x) / 100;
+      const oy = ((size - h) * f.y) / 100;
+      const cx = (size * f.x) / 100;
+      const cy = (size * f.y) / 100;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      canvas.getContext('2d').drawImage(img, cx + (ox - cx) * f.zoom, cy + (oy - cy) * f.zoom, w * f.zoom, h * f.zoom);
+      resolve(canvas.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
 // Bild verkleinern, damit es in den lokalen Speicher passt
 export function resizeImage(file, max = 1100) {
   return new Promise((resolve, reject) => {

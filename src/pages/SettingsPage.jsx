@@ -2,6 +2,8 @@ import { useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import { ConfirmDialog, PageHeader } from '../components/ui.jsx';
 import { useStore } from '../store.jsx';
+import { usePermissions } from '../lib/auth.jsx';
+import { Link } from '../router.jsx';
 import { downloadFile } from '../utils.js';
 
 export const ACCENTS = {
@@ -29,6 +31,7 @@ function Toggle({ checked, onChange, label, hint }) {
 export default function SettingsPage() {
   const { settings, updateSettings, exportData, importData, uploadLocalRecipes, resetToSamples, clearAll, recipes, categories, toast, online, legacyCount } = useStore();
   const fileRef = useRef(null);
+  const { canCreate } = usePermissions();
   const [confirm, setConfirm] = useState(null); // 'reset' | 'clear'
   const [busy, setBusy] = useState(false);
 
@@ -122,7 +125,7 @@ export default function SettingsPage() {
         <h2><Icon name={online ? 'users' : 'lock'} size={18} /> Speicherort</h2>
         {online ? (
           <p className="muted small">
-            Verbunden mit der Online-Datenbank: Rezepte, Kategorien und Fotos sind für alle sichtbar und von allen bearbeitbar.
+            Verbunden mit der Online-Datenbank. Deine Rezepte sehen nur du und deine bestätigten Follower; ändern kannst nur du sie.
             Favoriten, Einkaufsliste und Einstellungen bleiben nur in diesem Browser.
           </p>
         ) : (
@@ -134,11 +137,15 @@ export default function SettingsPage() {
           <div className="setting-row">
             <div>
               <strong>{legacyCount} lokale Rezepte gefunden</strong>
-              <p className="muted small">Diese Rezepte liegen noch nur in diesem Browser. Hochladen, damit alle sie sehen.</p>
+              <p className="muted small">Diese Rezepte liegen noch nur in diesem Browser. Hochladen, um sie als deine Rezepte zu speichern.</p>
             </div>
-            <button className="btn btn-primary" disabled={busy} onClick={() => run(uploadLocalRecipes, 'Lokale Rezepte hochgeladen')}>
-              <Icon name="upload" size={17} /> {busy ? 'Wird hochgeladen …' : 'Hochladen'}
-            </button>
+            {canCreate ? (
+              <button className="btn btn-primary" disabled={busy} onClick={() => run(uploadLocalRecipes, 'Lokale Rezepte hochgeladen')}>
+                <Icon name="upload" size={17} /> {busy ? 'Wird hochgeladen …' : 'Hochladen'}
+              </button>
+            ) : (
+              <Link to="/anmelden" className="btn btn-outline"><Icon name="user" size={17} /> Zum Hochladen anmelden</Link>
+            )}
           </div>
         )}
       </section>
@@ -150,22 +157,25 @@ export default function SettingsPage() {
         </p>
         <div className="row-buttons">
           <button className="btn btn-outline" onClick={doExport}><Icon name="download" size={17} /> Backup exportieren</button>
-          <button className="btn btn-outline" onClick={() => fileRef.current.click()} disabled={busy}><Icon name="upload" size={17} /> Backup importieren</button>
+          {canCreate && <button className="btn btn-outline" onClick={() => fileRef.current.click()} disabled={busy}><Icon name="upload" size={17} /> Backup importieren</button>}
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={doImport} />
         </div>
-        <div className="row-buttons">
-          <button className="btn btn-ghost" onClick={() => setConfirm('reset')}><Icon name="refresh" size={17} /> Beispielrezepte wiederherstellen</button>
-          {!online && <button className="btn btn-ghost danger-text" onClick={() => setConfirm('clear')}><Icon name="trash" size={17} /> Alle Daten löschen</button>}
-        </div>
+        {online && <p className="muted small">Ein importiertes Backup wird zu deinen eigenen Rezepten.</p>}
+        {!online && (
+          <div className="row-buttons">
+            <button className="btn btn-ghost" onClick={() => setConfirm('reset')}><Icon name="refresh" size={17} /> Beispielrezepte wiederherstellen</button>
+            <button className="btn btn-ghost danger-text" onClick={() => setConfirm('clear')}><Icon name="trash" size={17} /> Alle Daten löschen</button>
+          </div>
+        )}
       </section>
 
       <section className="card settings-card info-card">
         <h2><Icon name="lock" size={18} /> Datenschutz</h2>
         {online ? (
           <p className="muted">
-            Rezepte, Kategorien und Fotos werden in einer <strong>öffentlichen Online-Datenbank</strong> (Supabase) gespeichert.
-            Alle, die den Link kennen, können sie sehen, ändern und löschen – bitte keine privaten Daten eintragen.
-            Erstelle regelmäßig ein Backup, falls etwas versehentlich gelöscht wird.
+            Rezepte und Fotos werden in einer Online-Datenbank (Supabase) gespeichert. Deine Rezepte sehen nur du und
+            Personen, deren Folgeanfrage du bestätigt hast; ändern und löschen kannst nur du sie. Dein Profil (Name, Bild,
+            Beschreibung) ist für alle sichtbar, deine E-Mail-Adresse nicht. Kategorien sind gemeinsam für alle.
           </p>
         ) : (
           <p className="muted">

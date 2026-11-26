@@ -1,6 +1,8 @@
 import Icon from './Icon.jsx';
 import { Link } from '../router.jsx';
 import { useStore } from '../store.jsx';
+import { useAuth } from '../lib/auth.jsx';
+import { useProfiles } from '../lib/profiles.jsx';
 
 const NAV = [
   { to: '/', label: 'Startseite', short: 'Start', icon: 'home' },
@@ -11,8 +13,10 @@ const NAV = [
 ];
 
 // Seitenleiste in Gruppen – die Handy-Navigation nutzt weiterhin NAV
+// „Köche finden“ nur in der Seitenleiste – auf dem Handy über das Symbol oben rechts
+const PEOPLE = { to: '/koeche', label: 'Köche finden', icon: 'users' };
 const SIDE_GROUPS = [
-  { label: 'Entdecken', items: NAV.filter((n) => n.to !== '/einkaufsliste') },
+  { label: 'Entdecken', items: [...NAV.filter((n) => n.to !== '/einkaufsliste'), PEOPLE] },
   { label: 'Planen', items: NAV.filter((n) => n.to === '/einkaufsliste') },
 ];
 const SETTINGS = { to: '/einstellungen', label: 'Einstellungen', icon: 'settings' };
@@ -47,6 +51,12 @@ function SideLink({ item, path, badge = null }) {
 
 export default function Layout({ path, children }) {
   const { shopping, online } = useStore();
+  const { available, user } = useAuth();
+  const { own, incoming } = useProfiles();
+  const requests = incoming.length;
+  const account = user
+    ? { to: `/profil/${user.id}`, label: own?.display_name || user.email, icon: 'user' }
+    : { to: '/anmelden', label: 'Anmelden', icon: 'user' };
   const openItems = shopping.filter((i) => !i.checked).length;
 
   const badge = (to) =>
@@ -68,10 +78,11 @@ export default function Layout({ path, children }) {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          {available && <SideLink item={account} path={path} badge={requests > 0 ? <span className="badge" title="Offene Folgeanfragen">{requests}</span> : null} />}
           <SideLink item={SETTINGS} path={path} />
           <div className="sidebar-foot muted">
             {online
-              ? <><Icon name="users" size={14} /> Rezepte werden online gespeichert und mit allen geteilt.</>
+              ? <><Icon name="users" size={14} /> Du siehst deine Rezepte und die von Köchen, denen du folgst.</>
               : <><Icon name="lock" size={14} /> Rezepte werden nur lokal in diesem Browser gespeichert.</>}
           </div>
         </div>
@@ -79,14 +90,27 @@ export default function Layout({ path, children }) {
 
       <header className="topbar">
         <Logo />
-        <Link to="/einstellungen" className="icon-btn" aria-label="Einstellungen">
-          <Icon name="settings" />
-        </Link>
+        <div className="topbar-actions">
+          {available && (
+            <Link to="/koeche" className="icon-btn" aria-label="Köche finden">
+              <Icon name="users" />
+            </Link>
+          )}
+          {available && (
+            <Link to={account.to} className={`icon-btn ${user ? 'signed-in' : ''}`} aria-label={user ? (requests ? `Mein Profil, ${requests} offene Anfragen` : 'Mein Profil') : 'Anmelden'}>
+              <Icon name="user" />
+              {requests > 0 && <span className="dot-badge" />}
+            </Link>
+          )}
+          <Link to="/einstellungen" className="icon-btn" aria-label="Einstellungen">
+            <Icon name="settings" />
+          </Link>
+        </div>
       </header>
 
       <main className="main">{children}</main>
 
-      {path !== '/neu' && !path.startsWith('/rezept/') && (
+      {path !== '/neu' && path !== '/anmelden' && path !== '/profil/bearbeiten' && !path.startsWith('/rezept/') && (
         <Link to="/neu" className="fab" aria-label="Rezept hinzufügen">
           <Icon name="plus" size={26} />
         </Link>

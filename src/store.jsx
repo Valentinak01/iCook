@@ -81,6 +81,12 @@ export function StoreProvider({ children }) {
   const commitRecipes = (next) => { recipesRef.current = next; setRecipeData(next); };
   const commitCategories = (next) => { categoriesRef.current = next; setCategoryData(next); };
 
+  // Angemeldete Person (setzt AuthProvider): neue Rezepte gehören ihr, ändern darf sie nur eigene
+  const currentUserRef = useRef(null);
+  const setCurrentUser = useCallback((id) => { currentUserRef.current = id; }, []);
+  // Online dürfen nur eigene Rezepte geändert werden (die Datenbank prüft das ebenfalls)
+  const ownsRecipe = (r) => !isOnline || (!!r?.ownerId && r.ownerId === currentUserRef.current);
+
   // Nach dem Speichern ersetzt der Foto-Link die lokale data:-URL
   const applySaved = (sent, saved) => {
     if (saved.image === sent.image) return;
@@ -95,34 +101,35 @@ export function StoreProvider({ children }) {
     if (isOnline) remote.saveCategories(categoriesRef.current).catch(remoteError);
   };
 
-  // ---------- Online: laden, beim allerersten Start Beispielrezepte anlegen, live mithören ----------
+  // ---------- Online: laden und live mithören ----------
+  // Welche Rezepte sichtbar sind, hängt von Anmeldung und bestätigtem Folgen ab –
+  // deshalb wird bei jeder Änderung daran neu geladen (reloadShared).
+  const loadRun = useRef(0);
+  const reloadShared = useCallback(async () => {
+    if (!isOnline) return;
+    const run = ++loadRun.current;
+    try {
+      const [rs, cs] = await Promise.all([remote.fetchRecipes(), remote.fetchCategories()]);
+      if (run !== loadRun.current) return; // inzwischen neuer geladen
+      commitRecipes(rs);
+      commitCategories(cs);
+    } catch {
+      if (run === loadRun.current) toast('Online-Datenbank nicht erreichbar – es werden die zuletzt geladenen Rezepte angezeigt.', 'error');
+    } finally {
+      if (run === loadRun.current) setSynced(true);
+    }
+  }, []);
+
   useEffect(() => {
     if (!isOnline) return undefined;
-    let alive = true;
-    (async () => {
-      try {
-        let [rs, cs] = await Promise.all([remote.fetchRecipes(), remote.fetchCategories()]);
-        if (!rs.length && !cs.length) {
-          await remote.saveCategories(sampleCategories);
-          await Promise.all(sampleRecipes.map((r) => remote.saveRecipe(r)));
-          [rs, cs] = await Promise.all([remote.fetchRecipes(), remote.fetchCategories()]);
-        }
-        if (!alive) return;
-        commitRecipes(rs);
-        commitCategories(cs);
-      } catch {
-        if (alive) toast('Online-Datenbank nicht erreichbar – es werden die zuletzt geladenen Rezepte angezeigt.', 'error');
-      } finally {
-        if (alive) setSynced(true);
-      }
-    })();
+    reloadShared();
     const unsubscribe = remote.subscribe({
       recipe: (type, r) =>
         commitRecipes(type === 'DELETE' ? recipesRef.current.filter((x) => x.id !== r.id) : upsertById(recipesRef.current, r)),
       category: (type, c) =>
         commitCategories(type === 'DELETE' ? categoriesRef.current.filter((x) => x.id !== c.id) : byPosition(upsertById(categoriesRef.current, c))),
     });
-    return () => { alive = false; unsubscribe(); };
+    return () => { loadRun.current++; unsubscribe(); };
   }, []);
 
   // Persönliche Angaben über die geteilten Rezepte legen
@@ -138,8 +145,9 @@ export function StoreProvider({ children }) {
 
   // ---------- Rezepte ----------
   const addRecipe = (data) => {
+    if (isOnline && !currentUserRef.current) return null;
     const id = uid();
-    const r = { ...data, id, rating: 0, createdAt: Date.now() };
+    const r = { ...data, id, rating: 0, createdAt: Date.now(), ownerId: currentUserRef.current };
     commitRecipes([r, ...recipesRef.current]);
     pushRecipe(r);
     return id;
@@ -147,20 +155,21 @@ export function StoreProvider({ children }) {
 
   const updateRecipe = (id, patch) => {
     const current = recipesRef.current.find((r) => r.id === id);
-    if (!current) return;
+    if (!current || !ownsRecipe(current)) return;
     const next = { ...current, ...patch };
     commitRecipes(recipesRef.current.map((r) => (r.id === id ? next : r)));
     pushRecipe(next);
   };
 
   const deleteRecipe = (id) => {
+    if (!ownsRecipe(recipesRef.current.find((r) => r.id === id))) return;
     commitRecipes(recipesRef.current.filter((r) => r.id !== id));
     if (isOnline) remote.deleteRecipe(id).catch(remoteError);
   };
 
   const duplicateRecipe = (id) => {
     const original = recipesRef.current.find((r) => r.id === id);
-    if (!original) return null;
+    if (!original || (isOnline && !currentUserRef.current)) return null;
     const newId = uid();
     const { favorite, lastUsedAt, ...rest } = original;
     const copy = {
@@ -168,6 +177,7 @@ export function StoreProvider({ children }) {
       id: newId,
       title: `${original.title} (Kopie)`,
       createdAt: Date.now(),
+      ownerId: currentUserRef.current,
       ingredients: original.ingredients.map((i) => ({ ...i, id: uid() })),
     };
     commitRecipes([copy, ...recipesRef.current]);
@@ -198,7 +208,7 @@ export function StoreProvider({ children }) {
   const deleteCategory = (id) => {
     commitCategories(categoriesRef.current.filter((c) => c.id !== id));
     if (isOnline) remote.deleteCategory(id).catch(remoteError);
-    const affected = recipesRef.current.filter((r) => r.categoryIds.includes(id));
+    const affected = recipesRef.current.filter((r) => r.categoryIds.includes(id) && ownsRecipe(r));
     affected.forEach((r) => updateRecipe(r.id, { categoryIds: r.categoryIds.filter((c) => c !== id) }));
   };
 
@@ -263,9 +273,18 @@ export function StoreProvider({ children }) {
 
   // Online: Rezepte und Kategorien hinzufügen bzw. überschreiben, ohne die der anderen zu löschen.
   // Favoriten aus den Daten werden als persönliche Favoriten übernommen.
+  // Online wird alles zu eigenen Rezepten der angemeldeten Person; gehört eine ID schon jemand
+  // anderem (z. B. ein Beispielrezept), bekommt die Kopie eine neue ID.
   const mergeIn = async (incomingRecipes, incomingCategories) => {
+    const me = currentUserRef.current;
+    if (isOnline && !me) throw new Error('not signed in');
     const own = {};
-    const shared = incomingRecipes.map(({ favorite, lastUsedAt, ...r }) => {
+    const shared = incomingRecipes.map(({ favorite, lastUsedAt, ownerId, ...data }) => {
+      let r = data;
+      if (isOnline) {
+        const existing = recipesRef.current.find((x) => x.id === r.id);
+        r = { ...r, id: existing && existing.ownerId !== me ? uid() : r.id, ownerId: me };
+      }
       if (favorite || lastUsedAt) own[r.id] = { favorite: !!favorite, lastUsedAt: lastUsedAt || null };
       return r;
     });
@@ -316,7 +335,7 @@ export function StoreProvider({ children }) {
   const value = {
     recipes, categories, shopping, settings, toasts,
     online: isOnline, loading: !synced && !recipeData.length, legacyCount,
-    toast,
+    toast, setCurrentUser, reloadShared,
     addRecipe, updateRecipe, deleteRecipe, duplicateRecipe, toggleFavorite, markUsed,
     addCategory, updateCategory, deleteCategory, moveCategory,
     addRecipesToShopping, addShoppingItem, toggleShoppingItem, removeShoppingItem, clearCheckedShopping, clearShopping,

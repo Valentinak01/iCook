@@ -1,11 +1,14 @@
 import Icon from './Icon.jsx';
-import { RecipeImage } from './ui.jsx';
+import { Avatar, RecipeImage } from './ui.jsx';
 import { Link } from '../router.jsx';
 import { useStore } from '../store.jsx';
+import { useProfiles } from '../lib/profiles.jsx';
 import { totalTime, formatMinutes, capitalize } from '../utils.js';
 
 export default function RecipeCard({ recipe, layout = 'grid' }) {
   const { categories, toggleFavorite } = useStore();
+  const { byId } = useProfiles();
+  const author = recipe.ownerId ? byId[recipe.ownerId] : null;
   const cats = recipe.categoryIds
     .map((id) => categories.find((c) => c.id === id))
     .filter(Boolean)
@@ -36,6 +39,9 @@ export default function RecipeCard({ recipe, layout = 'grid' }) {
             <span><Icon name="users" size={15} /> {recipe.servings} {recipe.servings === 1 ? 'Portion' : 'Portionen'}</span>
             {recipe.rating > 0 && (
               <span className="rating-mini"><Icon name="star" size={14} filled /> {recipe.rating}</span>
+            )}
+            {author && (
+              <span className="card-author"><Avatar profile={author} size={18} /> <span>{author.display_name}</span></span>
             )}
           </div>
         </div>

@@ -688,6 +688,108 @@ input:not([type=checkbox]):not([type=file]):not([type=range]), select, textarea 
 .card-title { font-size: 1.05rem; letter-spacing: -0.005em; }
 .shelf { grid-auto-columns: minmax(250px, 280px); gap: 20px; padding-bottom: 14px; }
 
+/* ---------- Anmeldung & Konto ---------- */
+.auth-page { max-width: 460px; margin: clamp(8px, 6vh, 64px) auto 0; }
+.auth-card { display: flex; flex-direction: column; gap: 18px; padding: clamp(22px, 4vw, 34px); }
+.auth-head { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.auth-head h1 { font-size: 2rem; }
+.auth-icon { width: 52px; height: 52px; margin-bottom: 4px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-fill); color: var(--accent-ink); box-shadow: 0 12px 30px -16px var(--accent-glow); }
+.auth-email { color: var(--text); word-break: break-all; }
+.auth-tabs { display: flex; width: 100%; }
+.auth-tabs button { flex: 1; justify-content: center; padding: 8px 12px; }
+.password-field { position: relative; display: block; }
+.password-field input { padding-right: 48px !important; }
+.password-field .icon-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+.form-error {
+  display: flex; align-items: flex-start; gap: 8px; padding: 10px 14px; border-radius: 14px; font-size: .9rem;
+  background: color-mix(in srgb, var(--danger) 10%, transparent); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+}
+.form-error .icon { color: var(--danger); margin-top: 3px; }
+.form-error .link-btn { margin-left: 0; }
+.auth-switch { text-align: center; }
+.auth-switch .link-btn { margin-left: 0; }
+.account-head { display: flex; align-items: center; gap: 16px; }
+.account-email { font-weight: 700; word-break: break-all; }
+.avatar {
+  width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-fill); color: var(--accent-ink); font-family: var(--font-display); font-size: 1.6rem; text-transform: uppercase;
+}
+.account-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0; }
+.account-facts dd { margin: 0; font-weight: 700; }
+.side-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-actions { display: flex; gap: 4px; }
+.icon-btn.signed-in { color: var(--accent); }
+.account-name { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; word-break: break-word; }
+.account-email-sub { word-break: break-all; }
+.account-who { min-width: 0; }
+.account-links { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Profile & Nutzersuche ---------- */
+img.avatar { object-fit: cover; background: var(--surface-3); }
+.profile-hero { display: flex; align-items: center; gap: clamp(16px, 3vw, 28px); flex-wrap: wrap; padding: clamp(20px, 4vw, 32px); }
+.profile-avatar { box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--border-strong), 0 18px 40px -20px var(--accent-glow); }
+.profile-info { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 6px; }
+.profile-info .eyebrow { margin-bottom: 0; }
+.profile-info h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.1; word-break: break-word; }
+.profile-bio { color: var(--text-2); max-width: 620px; white-space: pre-line; }
+.profile-stats { display: flex; gap: 8px 18px; flex-wrap: wrap; margin-top: 6px; color: var(--muted); font-size: .88rem; }
+.profile-stats span { display: inline-flex; align-items: center; gap: 6px; }
+.profile-stats .icon { color: var(--accent); }
+.profile-actions { align-self: flex-start; }
+.avatar-field { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.avatar-field-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: 1; min-width: 200px; }
+.avatar-field-actions .muted { flex-basis: 100%; }
+.char-count { align-self: flex-end; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.framer-box.round { width: min(100%, 52dvh, 380px); margin-inline: auto; }
+.framer-box.round::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 999px rgb(0 0 0 / .55); pointer-events: none; }
+.user-search { margin-bottom: 22px; }
+.user-results-label { text-transform: uppercase; letter-spacing: .12em; font-weight: 600; font-size: .72rem; margin-bottom: 10px; }
+.user-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.user-card {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border); transition: border-color .2s, transform .2s;
+}
+.user-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-2px); }
+.user-card > .icon { color: var(--muted); margin-left: auto; flex-shrink: 0; }
+.user-card-text { display: flex; flex-direction: column; min-width: 0; }
+.user-card-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.author-line {
+  display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 5px 14px 5px 5px; border-radius: 999px;
+  background: rgb(255 255 255 / .03); border: 1px solid var(--border); color: var(--text-2); font-size: .92rem; transition: border-color .2s;
+}
+.author-line:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.author-line strong { color: var(--text); }
+.author-line > .icon { color: var(--muted); }
+.card-author { min-width: 0; }
+.card-author > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 120px; }
+
+/* ---------- Folgen ---------- */
+.profile-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+.follows-you { padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-weight: 600; font-size: .8rem; }
+.follow-panel { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.follow-tabs { align-self: flex-start; max-width: 100%; flex-wrap: nowrap; }
+.follow-tabs button { white-space: nowrap; }
+.tab-count { min-width: 20px; padding: 0 6px; border-radius: 999px; background: rgb(255 255 255 / .06); font-size: .75rem; line-height: 20px; text-align: center; }
+.tab-count.hot { background: var(--accent-fill); color: var(--accent-ink); }
+.follow-empty .link-btn { margin-left: 4px; }
+.person-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.person-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.person-row:first-child { border-top: 0; }
+.person-link { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 200px; }
+.person-link:hover strong { color: var(--accent); }
+.person-text { display: flex; flex-direction: column; min-width: 0; }
+.person-text strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.follow-request-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 16px; border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.icon-btn { position: relative; }
+.dot-badge { position: absolute; top: 6px; right: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--bg); }
+@media (max-width: 640px) {
+  .profile-actions { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .follow-tabs { align-self: stretch; }
+  .follow-tabs button { flex: 1; justify-content: center; padding: 6px 8px; gap: 5px; }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .detail-grid { grid-template-columns: 1fr; }
@@ -968,6 +1070,31 @@ function frameStyle(frame) {
   const f = { ...DEFAULT_FRAME, ...frame };
   const pos = `${f.x}% ${f.y}%`;
   return { objectPosition: pos, transformOrigin: pos, '--zoom': f.zoom };
+}
+
+// Gewählten Ausschnitt (Fokuspunkt + Zoom wie im ImageFramer) als quadratisches JPEG – für Profilbilder.
+// Rechnet genau wie object-fit: cover + object-position + scale() um denselben Punkt.
+function cropImage(src, frame, size = 360) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const f = { ...DEFAULT_FRAME, ...frame };
+      const cover = Math.max(size / img.width, size / img.height);
+      const w = img.width * cover;
+      const h = img.height * cover;
+      const ox = ((size - w) * f.x) / 100;
+      const oy = ((size - h) * f.y) / 100;
+      const cx = (size * f.x) / 100;
+      const cy = (size * f.y) / 100;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      canvas.getContext('2d').drawImage(img, cx + (ox - cx) * f.zoom, cy + (oy - cy) * f.zoom, w * f.zoom, h * f.zoom);
+      resolve(canvas.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
 }
 
 // Bild verkleinern, damit es in den lokalen Speicher passt
@@ -1383,8 +1510,8 @@ const sampleRecipes = [
 // Project Settings → API. Leer lassen = Rezepte werden nur im Browser gespeichert.
 // Die Werte sind öffentlich (sie landen ohnehin im Website-Code); was erlaubt ist,
 // regeln die Zugriffsregeln in supabase/schema.sql. Niemals den „service_role“-Key eintragen.
-const SUPABASE_URL = '';
-const SUPABASE_ANON_KEY = '';
+const SUPABASE_URL = 'https://numfqzxsvtdowefcslsm.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im51bWZxenhzdnRkb3dlZmNzbHNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIwNjg0MDIsImV4cCI6MjEwNzY0NDQwMn0.r3TfZPRQ76_oKIBbuYOdJOsnU-EAoRk9qLwJs-cJmIw';
 
 // ===== lib/supabase.js =====
 
@@ -1403,8 +1530,9 @@ const isOnline = !!supabaseClient;
 
 const IMAGE_BUCKET = 'recipe-images';
 
-// Favorit und „zuletzt angesehen“ sind persönlich und werden nie geteilt
-const sharedPart = ({ favorite, lastUsedAt, ...rest }) => rest;
+// Favorit und „zuletzt angesehen“ sind persönlich und werden nie geteilt.
+// Die Ersteller:in (ownerId) setzt die Datenbank selbst – sie steht nicht im JSON.
+const sharedPart = ({ favorite, lastUsedAt, ownerId, ...rest }) => rest;
 
 async function uploadImage(dataUrl, recipeId) {
   const blob = await (await fetch(dataUrl)).blob();
@@ -1414,12 +1542,12 @@ async function uploadImage(dataUrl, recipeId) {
   return supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
-const fromRecipeRow = (row) => ({ ...row.data, id: row.id });
+const fromRecipeRow = (row) => ({ ...row.data, id: row.id, ownerId: row.created_by ?? null });
 const fromCategoryRow = (row) => ({ ...row.data, id: row.id, position: row.position });
 
 const remote = {
   async fetchRecipes() {
-    const { data, error } = await supabaseClient.from('recipes').select('id, data');
+    const { data, error } = await supabaseClient.from('recipes').select('*'); // * statt fester Spalten: klappt auch, solange profiles.sql noch nicht ausgeführt ist
     if (error) throw error;
     return data.map(fromRecipeRow);
   },
@@ -1559,6 +1687,12 @@ function StoreProvider({ children }) {
   const commitRecipes = (next) => { recipesRef.current = next; setRecipeData(next); };
   const commitCategories = (next) => { categoriesRef.current = next; setCategoryData(next); };
 
+  // Angemeldete Person (setzt AuthProvider): neue Rezepte gehören ihr, ändern darf sie nur eigene
+  const currentUserRef = useRef(null);
+  const setCurrentUser = useCallback((id) => { currentUserRef.current = id; }, []);
+  // Online dürfen nur eigene Rezepte geändert werden (die Datenbank prüft das ebenfalls)
+  const ownsRecipe = (r) => !isOnline || (!!r?.ownerId && r.ownerId === currentUserRef.current);
+
   // Nach dem Speichern ersetzt der Foto-Link die lokale data:-URL
   const applySaved = (sent, saved) => {
     if (saved.image === sent.image) return;
@@ -1573,34 +1707,35 @@ function StoreProvider({ children }) {
     if (isOnline) remote.saveCategories(categoriesRef.current).catch(remoteError);
   };
 
-  // ---------- Online: laden, beim allerersten Start Beispielrezepte anlegen, live mithören ----------
+  // ---------- Online: laden und live mithören ----------
+  // Welche Rezepte sichtbar sind, hängt von Anmeldung und bestätigtem Folgen ab –
+  // deshalb wird bei jeder Änderung daran neu geladen (reloadShared).
+  const loadRun = useRef(0);
+  const reloadShared = useCallback(async () => {
+    if (!isOnline) return;
+    const run = ++loadRun.current;
+    try {
+      const [rs, cs] = await Promise.all([remote.fetchRecipes(), remote.fetchCategories()]);
+      if (run !== loadRun.current) return; // inzwischen neuer geladen
+      commitRecipes(rs);
+      commitCategories(cs);
+    } catch {
+      if (run === loadRun.current) toast('Online-Datenbank nicht erreichbar – es werden die zuletzt geladenen Rezepte angezeigt.', 'error');
+    } finally {
+      if (run === loadRun.current) setSynced(true);
+    }
+  }, []);
+
   useEffect(() => {
     if (!isOnline) return undefined;
-    let alive = true;
-    (async () => {
-      try {
-        let [rs, cs] = await Promise.all([remote.fetchRecipes(), remote.fetchCategories()]);
-        if (!rs.length && !cs.length) {
-          await remote.saveCategories(sampleCategories);
-          await Promise.all(sampleRecipes.map((r) => remote.saveRecipe(r)));
-          [rs, cs] = await Promise.all([remote.fetchRecipes(), remote.fetchCategories()]);
-        }
-        if (!alive) return;
-        commitRecipes(rs);
-        commitCategories(cs);
-      } catch {
-        if (alive) toast('Online-Datenbank nicht erreichbar – es werden die zuletzt geladenen Rezepte angezeigt.', 'error');
-      } finally {
-        if (alive) setSynced(true);
-      }
-    })();
+    reloadShared();
     const unsubscribe = remote.subscribe({
       recipe: (type, r) =>
         commitRecipes(type === 'DELETE' ? recipesRef.current.filter((x) => x.id !== r.id) : upsertById(recipesRef.current, r)),
       category: (type, c) =>
         commitCategories(type === 'DELETE' ? categoriesRef.current.filter((x) => x.id !== c.id) : byPosition(upsertById(categoriesRef.current, c))),
     });
-    return () => { alive = false; unsubscribe(); };
+    return () => { loadRun.current++; unsubscribe(); };
   }, []);
 
   // Persönliche Angaben über die geteilten Rezepte legen
@@ -1616,8 +1751,9 @@ function StoreProvider({ children }) {
 
   // ---------- Rezepte ----------
   const addRecipe = (data) => {
+    if (isOnline && !currentUserRef.current) return null;
     const id = uid();
-    const r = { ...data, id, rating: 0, createdAt: Date.now() };
+    const r = { ...data, id, rating: 0, createdAt: Date.now(), ownerId: currentUserRef.current };
     commitRecipes([r, ...recipesRef.current]);
     pushRecipe(r);
     return id;
@@ -1625,20 +1761,21 @@ function StoreProvider({ children }) {
 
   const updateRecipe = (id, patch) => {
     const current = recipesRef.current.find((r) => r.id === id);
-    if (!current) return;
+    if (!current || !ownsRecipe(current)) return;
     const next = { ...current, ...patch };
     commitRecipes(recipesRef.current.map((r) => (r.id === id ? next : r)));
     pushRecipe(next);
   };
 
   const deleteRecipe = (id) => {
+    if (!ownsRecipe(recipesRef.current.find((r) => r.id === id))) return;
     commitRecipes(recipesRef.current.filter((r) => r.id !== id));
     if (isOnline) remote.deleteRecipe(id).catch(remoteError);
   };
 
   const duplicateRecipe = (id) => {
     const original = recipesRef.current.find((r) => r.id === id);
-    if (!original) return null;
+    if (!original || (isOnline && !currentUserRef.current)) return null;
     const newId = uid();
     const { favorite, lastUsedAt, ...rest } = original;
     const copy = {
@@ -1646,6 +1783,7 @@ function StoreProvider({ children }) {
       id: newId,
       title: `${original.title} (Kopie)`,
       createdAt: Date.now(),
+      ownerId: currentUserRef.current,
       ingredients: original.ingredients.map((i) => ({ ...i, id: uid() })),
     };
     commitRecipes([copy, ...recipesRef.current]);
@@ -1676,7 +1814,7 @@ function StoreProvider({ children }) {
   const deleteCategory = (id) => {
     commitCategories(categoriesRef.current.filter((c) => c.id !== id));
     if (isOnline) remote.deleteCategory(id).catch(remoteError);
-    const affected = recipesRef.current.filter((r) => r.categoryIds.includes(id));
+    const affected = recipesRef.current.filter((r) => r.categoryIds.includes(id) && ownsRecipe(r));
     affected.forEach((r) => updateRecipe(r.id, { categoryIds: r.categoryIds.filter((c) => c !== id) }));
   };
 
@@ -1741,9 +1879,18 @@ function StoreProvider({ children }) {
 
   // Online: Rezepte und Kategorien hinzufügen bzw. überschreiben, ohne die der anderen zu löschen.
   // Favoriten aus den Daten werden als persönliche Favoriten übernommen.
+  // Online wird alles zu eigenen Rezepten der angemeldeten Person; gehört eine ID schon jemand
+  // anderem (z. B. ein Beispielrezept), bekommt die Kopie eine neue ID.
   const mergeIn = async (incomingRecipes, incomingCategories) => {
+    const me = currentUserRef.current;
+    if (isOnline && !me) throw new Error('not signed in');
     const own = {};
-    const shared = incomingRecipes.map(({ favorite, lastUsedAt, ...r }) => {
+    const shared = incomingRecipes.map(({ favorite, lastUsedAt, ownerId, ...data }) => {
+      let r = data;
+      if (isOnline) {
+        const existing = recipesRef.current.find((x) => x.id === r.id);
+        r = { ...r, id: existing && existing.ownerId !== me ? uid() : r.id, ownerId: me };
+      }
       if (favorite || lastUsedAt) own[r.id] = { favorite: !!favorite, lastUsedAt: lastUsedAt || null };
       return r;
     });
@@ -1794,7 +1941,7 @@ function StoreProvider({ children }) {
   const value = {
     recipes, categories, shopping, settings, toasts,
     online: isOnline, loading: !synced && !recipeData.length, legacyCount,
-    toast,
+    toast, setCurrentUser, reloadShared,
     addRecipe, updateRecipe, deleteRecipe, duplicateRecipe, toggleFavorite, markUsed,
     addCategory, updateCategory, deleteCategory, moveCategory,
     addRecipesToShopping, addShoppingItem, toggleShoppingItem, removeShoppingItem, clearCheckedShopping, clearShopping,
@@ -1813,7 +1960,8 @@ function useStore() {
 // Minimaler Hash-Router (#/pfad?query) – funktioniert ohne Server-Konfiguration.
 
 function readLocation() {
-  const raw = window.location.hash.replace(/^#/, '') || '/';
+  let raw = window.location.hash.replace(/^#/, '') || '/';
+  if (!raw.startsWith('/')) raw = '/';
   const [path, qs = ''] = raw.split('?');
   return { path: path || '/', query: new URLSearchParams(qs), raw };
 }
@@ -1895,6 +2043,382 @@ function matchRoute(pattern, path) {
   return params;
 }
 
+// ===== lib/auth.jsx =====
+
+
+
+
+// Konten über Supabase Auth: Passwörter werden nur dort gespeichert (gehasht mit bcrypt),
+// die App sieht sie nie. Die Sitzung liegt im Browser und wird automatisch verlängert.
+const AuthContext = createContext(null);
+
+// Rückmeldungen von Supabase in verständliches Deutsch übersetzen
+function authErrorMessage(error) {
+  const m = (error?.message || '').toLowerCase();
+  if (m.includes('invalid login credentials')) return 'E-Mail oder Passwort ist falsch.';
+  if (m.includes('email not confirmed')) return 'Bitte bestätige zuerst deine E-Mail-Adresse über den Link in der Bestätigungs-Mail.';
+  if (m.includes('already registered')) return 'Für diese E-Mail-Adresse gibt es schon ein Konto. Melde dich stattdessen an.';
+  if (m.includes('rate limit') || error?.status === 429) return 'Zu viele Versuche – bitte warte ein paar Minuten.';
+  if (m.includes('password')) return 'Das Passwort ist zu schwach – mindestens 8 Zeichen, am besten mit Zahlen und Sonderzeichen.';
+  if (m.includes('email') && (m.includes('invalid') || m.includes('valid'))) return 'Diese E-Mail-Adresse ist ungültig.';
+  if (m.includes('fetch') || m.includes('network')) return 'Keine Verbindung – bitte Internet prüfen.';
+  return 'Das hat nicht geklappt – bitte erneut versuchen.';
+}
+
+// Ziel der Links in Bestätigungs-Mails: dieselbe Adresse, unter der die App gerade läuft
+const appUrl = () => `${window.location.origin}${window.location.pathname}`;
+
+function AuthProvider({ children }) {
+  const { toast, setCurrentUser } = useStore();
+  const [session, setSession] = useState(null);
+  const [ready, setReady] = useState(!supabaseClient);
+  const userId = session?.user?.id ?? null;
+
+  useEffect(() => setCurrentUser(userId), [userId]);
+
+  useEffect(() => {
+    if (!supabaseClient) return undefined;
+    // Kommt die App über den Link aus einer Bestätigungs-Mail? Supabase hängt die Angaben hinter das # an.
+    const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const fromMail = params.has('access_token') || params.has('error');
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setReady(true);
+      if (!fromMail) return;
+      if (params.has('error')) {
+        toast(params.get('error_code') === 'otp_expired'
+          ? 'Der Bestätigungslink ist abgelaufen – bitte fordere einen neuen an.'
+          : 'Der Link funktioniert nicht – bitte erneut versuchen.', 'error');
+      } else if (data.session) {
+        toast('E-Mail bestätigt – willkommen bei iCook!');
+      }
+      navigate(data.session ? '/konto' : '/anmelden', { replace: true });
+    });
+
+    const { data: listener } = supabaseClient.auth.onAuthStateChange((_event, s) => setSession(s));
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  // Der Anzeigename wird mitgeschickt; die Datenbank legt daraus das öffentliche Profil an
+  const signUp = async (email, password, displayName) => {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: appUrl(), data: { display_name: displayName } },
+    });
+    if (error) throw error;
+    // Für eine schon registrierte Adresse meldet Supabase aus Datenschutzgründen keinen Fehler,
+    // liefert aber einen Nutzer ohne Identität zurück
+    if (data.user && data.user.identities?.length === 0) throw new Error('User already registered');
+    return { needsConfirmation: !data.session };
+  };
+
+  const signIn = async (email, password) => {
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+  };
+
+  // Lokal abmelden klappt auch ohne Verbindung; andere Geräte bleiben angemeldet
+  const signOut = async () => {
+    await supabaseClient.auth.signOut({ scope: 'local' });
+    setSession(null);
+  };
+
+  const resendConfirmation = async (email) => {
+    const { error } = await supabaseClient.auth.resend({ type: 'signup', email, options: { emailRedirectTo: appUrl() } });
+    if (error) throw error;
+  };
+
+  const value = {
+    available: !!supabaseClient,
+    ready,
+    session,
+    user: session?.user ?? null,
+    signUp, signIn, signOut, resendConfirmation,
+  };
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+function useAuth() {
+  return useContext(AuthContext);
+}
+
+// Wer darf was? Ohne Online-Datenbank gibt es keine Konten – dann ist alles erlaubt.
+function usePermissions() {
+  const { user } = useAuth();
+  const online = !!supabaseClient;
+  return {
+    canCreate: !online || !!user,
+    canEdit: (recipe) => !online || (!!user && !!recipe?.ownerId && recipe.ownerId === user.id),
+  };
+}
+
+// ===== lib/profiles.jsx =====
+
+
+
+
+
+// Öffentliche Profile (Anzeigename, Profilbild, Beschreibung) aus der Tabelle "profiles".
+// Die E-Mail-Adresse gehört nicht dazu – sie bleibt privat bei Supabase Auth.
+const PROFILE_NAME_MIN = 2;
+const PROFILE_NAME_MAX = 40;
+const PROFILE_BIO_MAX = 200;
+const AVATAR_BUCKET = 'avatars';
+const PROFILE_FIELDS = 'id, display_name, bio, avatar_url, created_at';
+
+const ProfilesContext = createContext(null);
+
+// Fehlt eine Tabelle noch (SQL-Datei nicht ausgeführt)?
+const isMissingSetup = (error, table = 'profiles') => {
+  const m = error?.message || '';
+  return error?.code === 'PGRST205' || error?.code === '42P01' || (m.includes(table) && /does not exist|schema cache/.test(m));
+};
+const FOLLOW_POLL_MS = 45000;
+
+// Ersatzname für Konten ohne Profil – bewusst nicht aus der E-Mail-Adresse abgeleitet
+const fallbackName = (user) =>
+  (user.user_metadata?.display_name || '').trim().slice(0, PROFILE_NAME_MAX) || `Koch ${user.id.slice(0, 4)}`;
+
+// %, _ und \ sind bei ILIKE Platzhalter und müssen maskiert werden
+const likePattern = (term) => `%${term.replace(/[\\%_]/g, '\\$&')}%`;
+
+async function uploadAvatar(dataUrl, userId) {
+  const blob = await (await fetch(dataUrl)).blob();
+  const path = `${userId}/${Date.now()}.jpg`;
+  const { error } = await supabaseClient.storage.from(AVATAR_BUCKET).upload(path, blob, { contentType: 'image/jpeg' });
+  if (error) throw error;
+  return supabaseClient.storage.from(AVATAR_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+// ".../avatars/<id>/123.jpg" -> "<id>/123.jpg"
+const avatarPath = (url) => (url && url.includes(`/${AVATAR_BUCKET}/`) ? url.split(`/${AVATAR_BUCKET}/`)[1] : null);
+
+function ProfilesProvider({ children }) {
+  const { recipes, reloadShared } = useStore();
+  const { user, ready } = useAuth();
+  const uid = user?.id ?? null;
+  // id -> Profil; null = gibt es nicht; fehlt der Eintrag = noch nicht geladen
+  const [byId, setById] = useState({});
+  const [setupMissing, setSetupMissing] = useState(false);
+  const requested = useRef(new Set());
+
+  const remember = useCallback((list, askedIds = []) => {
+    setById((m) => {
+      const next = { ...m };
+      askedIds.forEach((id) => { next[id] = null; });
+      list.forEach((p) => { next[p.id] = p; });
+      return next;
+    });
+  }, []);
+
+  const fail = (error) => {
+    if (isMissingSetup(error)) setSetupMissing(true);
+  };
+
+  // Profile nachladen, die noch nicht angefragt wurden (gesammelt in einer Abfrage)
+  const load = useCallback(async (ids) => {
+    if (!supabaseClient) return;
+    const missing = [...new Set(ids)].filter((id) => id && !requested.current.has(id));
+    if (!missing.length) return;
+    missing.forEach((id) => requested.current.add(id));
+    const { data, error } = await supabaseClient.from('profiles').select(PROFILE_FIELDS).in('id', missing);
+    if (error) {
+      if (!isMissingSetup(error)) missing.forEach((id) => requested.current.delete(id));
+      fail(error);
+      return;
+    }
+    remember(data, missing);
+  }, [remember]);
+
+  // Ersteller:innen aller Rezepte
+  useEffect(() => { load(recipes.map((r) => r.ownerId)); }, [recipes, load]);
+
+  // Eigenes Profil laden – oder anlegen, falls das Konto noch keines hat
+  useEffect(() => {
+    if (!user || !supabaseClient) return undefined;
+    let alive = true;
+    requested.current.add(user.id);
+    (async () => {
+      const { data, error } = await supabaseClient.from('profiles').select(PROFILE_FIELDS).eq('id', user.id).maybeSingle();
+      if (error) return fail(error);
+      if (data) return alive && remember([data]);
+      const { data: created, error: createError } = await supabaseClient
+        .from('profiles')
+        .insert({ id: user.id, display_name: fallbackName(user) })
+        .select(PROFILE_FIELDS)
+        .single();
+      if (createError) return fail(createError);
+      if (alive) remember([created]);
+    })();
+    return () => { alive = false; };
+  }, [user?.id]);
+
+  // Namens- und Bildänderungen anderer erscheinen live
+  useEffect(() => {
+    if (!supabaseClient) return undefined;
+    const channel = supabaseClient
+      .channel('icook-profiles')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, (payload) => {
+        if (payload.eventType === 'DELETE') setById((m) => ({ ...m, [payload.old.id]: null }));
+        else remember([payload.new]);
+      })
+      .subscribe();
+    return () => supabaseClient.removeChannel(channel);
+  }, []);
+
+  // Nach Namen suchen; ohne Suchbegriff die neuesten Mitglieder
+  const search = async (term) => {
+    const t = term.trim();
+    let query = supabaseClient.from('profiles').select(PROFILE_FIELDS);
+    query = t ? query.ilike('display_name', likePattern(t)).order('display_name') : query.order('created_at', { ascending: false });
+    const { data, error } = await query.limit(30);
+    if (error) {
+      fail(error);
+      throw error;
+    }
+    remember(data);
+    return data;
+  };
+
+  // avatar: neue data:-URL, bisheriger Link oder null (entfernt)
+  const updateProfile = async ({ displayName, bio, avatar }) => {
+    const before = byId[user.id];
+    const avatarUrl = avatar && avatar.startsWith('data:') ? await uploadAvatar(avatar, user.id) : avatar || null;
+    const { data, error } = await supabaseClient
+      .from('profiles')
+      .upsert({ id: user.id, display_name: displayName, bio, avatar_url: avatarUrl, updated_at: new Date().toISOString() })
+      .select(PROFILE_FIELDS)
+      .single();
+    if (error) {
+      fail(error);
+      throw error;
+    }
+    remember([data]);
+    // Altes Bild aufräumen – schlägt das fehl, bleibt nur eine ungenutzte Datei liegen
+    const oldPath = avatarPath(before?.avatar_url);
+    if (oldPath && before.avatar_url !== avatarUrl) {
+      supabaseClient.storage.from(AVATAR_BUCKET).remove([oldPath]).catch(() => {});
+    }
+    return data;
+  };
+
+  // ---------- Folgen ----------
+  // Alle Folge-Beziehungen, an denen ich beteiligt bin (mehr gibt die Datenbank nicht heraus)
+  const [follows, setFollows] = useState([]);
+  const [followsReady, setFollowsReady] = useState(false);
+  const [followsMissing, setFollowsMissing] = useState(false);
+
+  const refreshFollows = useCallback(async () => {
+    if (!supabaseClient || !uid) return;
+    const { data, error } = await supabaseClient.from('follows').select('follower_id, following_id, status, created_at');
+    if (error) {
+      if (isMissingSetup(error, 'follows')) setFollowsMissing(true);
+    } else {
+      setFollows(data);
+    }
+    setFollowsReady(true);
+  }, [uid]);
+
+  // Bei Anmeldung laden, danach regelmäßig und beim Zurückkehren in den Tab nachsehen
+  // (z. B. ob eine eigene Anfrage inzwischen angenommen wurde)
+  useEffect(() => {
+    setFollows([]);
+    setFollowsReady(false);
+    if (!uid || !supabaseClient) return undefined;
+    refreshFollows();
+    const timer = setInterval(refreshFollows, FOLLOW_POLL_MS);
+    const onFocus = () => refreshFollows();
+    window.addEventListener('focus', onFocus);
+    return () => { clearInterval(timer); window.removeEventListener('focus', onFocus); };
+  }, [uid, refreshFollows]);
+
+  useEffect(() => { load(follows.flatMap((f) => [f.follower_id, f.following_id])); }, [follows, load]);
+
+  const incoming = follows.filter((f) => f.following_id === uid && f.status === 'pending');
+  const followers = follows.filter((f) => f.following_id === uid && f.status === 'accepted');
+  const following = follows.filter((f) => f.follower_id === uid && f.status === 'accepted');
+  const outgoing = follows.filter((f) => f.follower_id === uid && f.status === 'pending');
+
+  // Beziehung zu einer anderen Person: ich -> sie (outgoing) und sie -> mich (incoming), je null | 'pending' | 'accepted'
+  const relation = (otherId) => ({
+    outgoing: follows.find((f) => f.follower_id === uid && f.following_id === otherId)?.status ?? null,
+    incoming: follows.find((f) => f.following_id === uid && f.follower_id === otherId)?.status ?? null,
+  });
+  const canSeeRecipesOf = (otherId) => !!uid && (otherId === uid || relation(otherId).outgoing === 'accepted');
+
+  // Sofort anzeigen, dann in der Datenbank speichern; bei Fehler zurückdrehen
+  const changeFollow = async (optimistic, request) => {
+    const before = follows;
+    setFollows(optimistic(before));
+    const { error } = await request();
+    if (error) {
+      setFollows(before);
+      throw error;
+    }
+    refreshFollows();
+  };
+  const pair = (followerId, followingId) => (f) => f.follower_id === followerId && f.following_id === followingId;
+  const followsTable = () => supabaseClient.from('follows');
+
+  const requestFollow = (id) => changeFollow(
+    (list) => [...list, { follower_id: uid, following_id: id, status: 'pending', created_at: new Date().toISOString() }],
+    () => followsTable().insert({ follower_id: uid, following_id: id })
+  );
+  // Anfrage zurückziehen oder entfolgen
+  const unfollow = (id) => changeFollow(
+    (list) => list.filter((f) => !pair(uid, id)(f)),
+    () => followsTable().delete().eq('follower_id', uid).eq('following_id', id)
+  );
+  const acceptFollower = (id) => changeFollow(
+    (list) => list.map((f) => (pair(id, uid)(f) ? { ...f, status: 'accepted' } : f)),
+    () => followsTable().update({ status: 'accepted', responded_at: new Date().toISOString() }).eq('follower_id', id).eq('following_id', uid)
+  );
+  // Anfrage ablehnen oder Follower entfernen
+  const removeFollower = (id) => changeFollow(
+    (list) => list.filter((f) => !pair(id, uid)(f)),
+    () => followsTable().delete().eq('follower_id', id).eq('following_id', uid)
+  );
+
+  // Sichtbare Rezepte hängen an Anmeldung + bestätigtem Folgen: ändert sich das, neu laden
+  const visibilityKey = !ready ? null
+    : !uid ? 'anon'
+    : !followsReady ? null
+    : `${uid}:${following.map((f) => f.following_id).sort().join(',')}`;
+  const lastVisibility = useRef(null);
+  useEffect(() => {
+    if (visibilityKey === null) return;
+    if (lastVisibility.current !== null && lastVisibility.current !== visibilityKey) reloadShared();
+    lastVisibility.current = visibilityKey;
+  }, [visibilityKey]);
+
+  const value = {
+    available: !!supabaseClient && !setupMissing,
+    setupMissing,
+    byId,
+    own: user ? byId[user.id] ?? null : null,
+    load, search, updateProfile,
+    followsReady, followsMissing, incoming, followers, following, outgoing,
+    relation, canSeeRecipesOf, requestFollow, unfollow, acceptFollower, removeFollower, refreshFollows,
+  };
+  return <ProfilesContext.Provider value={value}>{children}</ProfilesContext.Provider>;
+}
+
+function useProfiles() {
+  return useContext(ProfilesContext);
+}
+
+function ProfilesSetupNotice({ file = 'profiles.sql' }) {
+  return (
+    <EmptyState
+      icon="info"
+      title={file === 'follows.sql' ? 'Folgen ist noch nicht eingerichtet' : 'Profile sind noch nicht eingerichtet'}
+      text={`Führe einmalig die Datei supabase/${file} im Supabase-Dashboard unter „SQL Editor“ aus.`}
+    />
+  );
+}
+
 // ===== components/Icon.jsx =====
 // Einheitliches, schlankes Icon-Set (Linien-Icons)
 const ICON_PATHS = {
@@ -1937,6 +2461,11 @@ const ICON_PATHS = {
   refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>',
   note: '<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
   filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/>',
   lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 };
 
@@ -2083,6 +2612,20 @@ function RecipeImage({ recipe, className = '' }) {
   );
 }
 
+// Profilbild oder Anfangsbuchstabe des Namens
+function Avatar({ profile, size = 40, className = '' }) {
+  const style = { width: size, height: size, fontSize: Math.round(size * 0.44) };
+  if (profile?.avatar_url) {
+    return <img className={`avatar ${className}`} src={profile.avatar_url} alt="" style={style} loading="lazy" />;
+  }
+  const initial = (profile?.display_name || '').trim()[0];
+  return (
+    <span className={`avatar ${className}`} style={style} aria-hidden="true">
+      {initial || <Icon name="user" size={Math.round(size * 0.5)} />}
+    </span>
+  );
+}
+
 function CategoryTag({ category, small = false, onClick, active = false }) {
   if (!category) return null;
   const Tag = onClick ? 'button' : 'span';
@@ -2144,7 +2687,7 @@ const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 // Bildausschnitt wählen: ziehen zum Verschieben, Regler/Mausrad/zwei Finger zum Zoomen.
 // Gespeichert wird nur ein Fokuspunkt (x/y in %) und der Zoom – so passt der Ausschnitt
 // auf breiten wie auf schmalen Bildschirmen.
-function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 0, title = 'Bildausschnitt anpassen', onSave, onCancel }) {
+function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 0, round = false, wide = true, title = 'Bildausschnitt anpassen', onSave, onCancel }) {
   const [frame, setFrame] = useState({ ...DEFAULT_FRAME, ...initial });
   const [dragging, setDragging] = useState(false);
   const boxRef = useRef(null);
@@ -2227,7 +2770,7 @@ function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 0, title = 'Bil
     <Modal
       title={title}
       onClose={onCancel}
-      wide
+      wide={wide}
       footer={
         <>
           <button className="btn btn-ghost" onClick={onCancel}>Abbrechen</button>
@@ -2239,7 +2782,7 @@ function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 0, title = 'Bil
     >
       <div
         ref={boxRef}
-        className={`framer-box ${dragging ? 'dragging' : ''}`}
+        className={`framer-box ${round ? 'round' : ''} ${dragging ? 'dragging' : ''}`}
         style={{ aspectRatio: aspect }}
         tabIndex={0}
         aria-label="Bildausschnitt. Mit den Pfeiltasten verschieben, mit Plus und Minus zoomen."
@@ -2293,8 +2836,11 @@ function ImageFramer({ src, initial, aspect = 2.4, coverBottom = 0, title = 'Bil
 
 
 
+
 function RecipeCard({ recipe, layout = 'grid' }) {
   const { categories, toggleFavorite } = useStore();
+  const { byId } = useProfiles();
+  const author = recipe.ownerId ? byId[recipe.ownerId] : null;
   const cats = recipe.categoryIds
     .map((id) => categories.find((c) => c.id === id))
     .filter(Boolean)
@@ -2325,6 +2871,9 @@ function RecipeCard({ recipe, layout = 'grid' }) {
             <span><Icon name="users" size={15} /> {recipe.servings} {recipe.servings === 1 ? 'Portion' : 'Portionen'}</span>
             {recipe.rating > 0 && (
               <span className="rating-mini"><Icon name="star" size={14} filled /> {recipe.rating}</span>
+            )}
+            {author && (
+              <span className="card-author"><Avatar profile={author} size={18} /> <span>{author.display_name}</span></span>
             )}
           </div>
         </div>
@@ -2461,6 +3010,8 @@ function CategoryEditor({ category, onClose, onSaved }) {
 
 
 
+
+
 const NAV = [
   { to: '/', label: 'Startseite', short: 'Start', icon: 'home' },
   { to: '/rezepte', label: 'Alle Rezepte', short: 'Rezepte', icon: 'book' },
@@ -2470,8 +3021,10 @@ const NAV = [
 ];
 
 // Seitenleiste in Gruppen – die Handy-Navigation nutzt weiterhin NAV
+// „Köche finden“ nur in der Seitenleiste – auf dem Handy über das Symbol oben rechts
+const PEOPLE = { to: '/koeche', label: 'Köche finden', icon: 'users' };
 const SIDE_GROUPS = [
-  { label: 'Entdecken', items: NAV.filter((n) => n.to !== '/einkaufsliste') },
+  { label: 'Entdecken', items: [...NAV.filter((n) => n.to !== '/einkaufsliste'), PEOPLE] },
   { label: 'Planen', items: NAV.filter((n) => n.to === '/einkaufsliste') },
 ];
 const SETTINGS = { to: '/einstellungen', label: 'Einstellungen', icon: 'settings' };
@@ -2506,6 +3059,12 @@ function SideLink({ item, path, badge = null }) {
 
 function Layout({ path, children }) {
   const { shopping, online } = useStore();
+  const { available, user } = useAuth();
+  const { own, incoming } = useProfiles();
+  const requests = incoming.length;
+  const account = user
+    ? { to: `/profil/${user.id}`, label: own?.display_name || user.email, icon: 'user' }
+    : { to: '/anmelden', label: 'Anmelden', icon: 'user' };
   const openItems = shopping.filter((i) => !i.checked).length;
 
   const badge = (to) =>
@@ -2527,10 +3086,11 @@ function Layout({ path, children }) {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          {available && <SideLink item={account} path={path} badge={requests > 0 ? <span className="badge" title="Offene Folgeanfragen">{requests}</span> : null} />}
           <SideLink item={SETTINGS} path={path} />
           <div className="sidebar-foot muted">
             {online
-              ? <><Icon name="users" size={14} /> Rezepte werden online gespeichert und mit allen geteilt.</>
+              ? <><Icon name="users" size={14} /> Du siehst deine Rezepte und die von Köchen, denen du folgst.</>
               : <><Icon name="lock" size={14} /> Rezepte werden nur lokal in diesem Browser gespeichert.</>}
           </div>
         </div>
@@ -2538,14 +3098,27 @@ function Layout({ path, children }) {
 
       <header className="topbar">
         <Logo />
-        <Link to="/einstellungen" className="icon-btn" aria-label="Einstellungen">
-          <Icon name="settings" />
-        </Link>
+        <div className="topbar-actions">
+          {available && (
+            <Link to="/koeche" className="icon-btn" aria-label="Köche finden">
+              <Icon name="users" />
+            </Link>
+          )}
+          {available && (
+            <Link to={account.to} className={`icon-btn ${user ? 'signed-in' : ''}`} aria-label={user ? (requests ? `Mein Profil, ${requests} offene Anfragen` : 'Mein Profil') : 'Anmelden'}>
+              <Icon name="user" />
+              {requests > 0 && <span className="dot-badge" />}
+            </Link>
+          )}
+          <Link to="/einstellungen" className="icon-btn" aria-label="Einstellungen">
+            <Icon name="settings" />
+          </Link>
+        </div>
       </header>
 
       <main className="main">{children}</main>
 
-      {path !== '/neu' && !path.startsWith('/rezept/') && (
+      {path !== '/neu' && path !== '/anmelden' && path !== '/profil/bearbeiten' && !path.startsWith('/rezept/') && (
         <Link to="/neu" className="fab" aria-label="Rezept hinzufügen">
           <Icon name="plus" size={26} />
         </Link>
@@ -3233,9 +3806,15 @@ function ShoppingListPage() {
 
 
 
+
+
 function RecipeDetailPage({ id }) {
   const { recipes, categories, settings, toggleFavorite, updateRecipe, deleteRecipe, duplicateRecipe, markUsed, addRecipesToShopping, toast, loading } = useStore();
   const recipe = recipes.find((r) => r.id === id);
+  const { byId } = useProfiles();
+  const author = recipe?.ownerId ? byId[recipe.ownerId] : null;
+  const { canCreate, canEdit } = usePermissions();
+  const mine = canEdit(recipe);
 
   const [servings, setServings] = useState(recipe?.servings || 2);
   const [checked, setChecked] = useState({});
@@ -3369,13 +3948,13 @@ function RecipeDetailPage({ id }) {
       <div
         ref={heroRef}
         className={`detail-hero ${dragOver ? 'drag-over' : ''}`}
-        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-        onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDragOver(false); }}
-        onDrop={onDrop}
+        onDragOver={mine ? (e) => { e.preventDefault(); setDragOver(true); } : undefined}
+        onDragLeave={mine ? (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDragOver(false); } : undefined}
+        onDrop={mine ? onDrop : undefined}
       >
         <RecipeImage recipe={recipe} className="hero-main" />
         <div className="hero-shade" />
-        {!recipe.image && (
+        {mine && !recipe.image && (
           <button className="btn hero-add-image" onClick={() => fileRef.current.click()} disabled={imageBusy}>
             <Icon name="image" size={18} /> {imageBusy ? 'Wird geladen …' : 'Foto hinzufügen'}
           </button>
@@ -3391,7 +3970,7 @@ function RecipeDetailPage({ id }) {
             <Icon name="arrowLeft" />
           </button>
           <div className="hero-tools">
-            {recipe.image && (
+            {mine && recipe.image && (
               <>
                 <button className="icon-btn glass" onClick={() => setFraming({ src: recipe.image, initial: recipe.imageFrame, isNew: false })} aria-label="Ausschnitt anpassen" title="Ausschnitt anpassen">
                   <Icon name="move" />
@@ -3420,6 +3999,14 @@ function RecipeDetailPage({ id }) {
           {recipe.rating > 0 && <Stars value={recipe.rating} size={16} />}
         </div>
 
+        {author && (
+          <Link to={`/profil/${author.id}`} className="author-line">
+            <Avatar profile={author} size={32} />
+            <span>Rezept von <strong>{author.display_name}</strong></span>
+            <Icon name="chevronRight" size={16} />
+          </Link>
+        )}
+
         {cats.length > 0 && (
           <div className="chip-row wrap">
             {cats.map((c) => <CategoryTag key={c.id} category={c} small onClick={() => navigate(`/rezepte?kat=${c.id}`)} />)}
@@ -3440,10 +4027,10 @@ function RecipeDetailPage({ id }) {
           <Link to={`/rezept/${recipe.id}/kochen?portionen=${servings}`} className="btn btn-primary btn-lg">
             <Icon name="play" size={18} /> Kochmodus starten
           </Link>
-          <Link to={`/rezept/${recipe.id}/bearbeiten`} className="btn btn-outline"><Icon name="edit" size={17} /> Bearbeiten</Link>
-          <button className="btn btn-outline" onClick={duplicate}><Icon name="copy" size={17} /> Duplizieren</button>
+          {mine && <Link to={`/rezept/${recipe.id}/bearbeiten`} className="btn btn-outline"><Icon name="edit" size={17} /> Bearbeiten</Link>}
+          {canCreate && <button className="btn btn-outline" onClick={duplicate}><Icon name="copy" size={17} /> {mine ? 'Duplizieren' : 'Als eigenes Rezept kopieren'}</button>}
           <button className="btn btn-outline" onClick={share}><Icon name="share" size={17} /> Teilen</button>
-          <button className="btn btn-outline danger-text" onClick={() => setConfirmDelete(true)}><Icon name="trash" size={17} /> Löschen</button>
+          {mine && <button className="btn btn-outline danger-text" onClick={() => setConfirmDelete(true)}><Icon name="trash" size={17} /> Löschen</button>}
         </div>
 
         <div className="detail-grid">
@@ -3511,23 +4098,36 @@ function RecipeDetailPage({ id }) {
               <p className="pre">{recipe.notes}</p>
             </section>
           )}
-          <section className="card experience">
-            <h2>Meine Erfahrung</h2>
-            <div className="rating-row">
-              <span className="muted small">Bewertung</span>
-              <Stars value={recipe.rating || 0} onChange={(v) => updateRecipe(recipe.id, { rating: v })} />
-            </div>
-            <textarea
-              rows={3}
-              value={experience}
-              onChange={(e) => setExperience(e.target.value)}
-              placeholder="z. B. „Beim nächsten Mal mehr Knoblauch“"
-              aria-label="Eigene Erfahrung"
-            />
-            <button className="btn btn-outline btn-sm" onClick={saveExperience} disabled={experience === (recipe.experience || '')}>
-              Notiz speichern
-            </button>
-          </section>
+          {mine ? (
+            <section className="card experience">
+              <h2>Meine Erfahrung</h2>
+              <div className="rating-row">
+                <span className="muted small">Bewertung</span>
+                <Stars value={recipe.rating || 0} onChange={(v) => updateRecipe(recipe.id, { rating: v })} />
+              </div>
+              <textarea
+                rows={3}
+                value={experience}
+                onChange={(e) => setExperience(e.target.value)}
+                placeholder="z. B. „Beim nächsten Mal mehr Knoblauch“"
+                aria-label="Eigene Erfahrung"
+              />
+              <button className="btn btn-outline btn-sm" onClick={saveExperience} disabled={experience === (recipe.experience || '')}>
+                Notiz speichern
+              </button>
+            </section>
+          ) : (recipe.rating > 0 || recipe.experience) ? (
+            <section className="card experience">
+              <h2>{author ? `Erfahrung von ${author.display_name}` : 'Erfahrung'}</h2>
+              {recipe.rating > 0 && (
+                <div className="rating-row">
+                  <span className="muted small">Bewertung</span>
+                  <Stars value={recipe.rating} />
+                </div>
+              )}
+              {recipe.experience && <p className="pre">{recipe.experience}</p>}
+            </section>
+          ) : null}
         </div>
       </div>
       </div>
@@ -3573,9 +4173,11 @@ function RecipeDetailPage({ id }) {
 
 
 
+
 // Ablenkungsfreie Schritt-für-Schritt-Ansicht mit großer Schrift
 function CookingModePage({ id, query }) {
   const { recipes, settings, updateRecipe, toast, loading } = useStore();
+  const { canEdit } = usePermissions();
   const recipe = recipes.find((r) => r.id === id);
   const servings = Number(query.get('portionen')) || recipe?.servings || 1;
   const [step, setStep] = useState(0);
@@ -3666,8 +4268,12 @@ function CookingModePage({ id, query }) {
             <div className="cook-done">
               <div className="cook-done-emoji">🎉</div>
               <h2>Guten Appetit!</h2>
-              <p className="muted">Wie ist es geworden?</p>
-              <Stars value={recipe.rating || 0} size={32} onChange={(v) => { updateRecipe(recipe.id, { rating: v }); toast('Bewertung gespeichert'); }} />
+              {canEdit(recipe) && (
+                <>
+                  <p className="muted">Wie ist es geworden?</p>
+                  <Stars value={recipe.rating || 0} size={32} onChange={(v) => { updateRecipe(recipe.id, { rating: v }); toast('Bewertung gespeichert'); }} />
+                </>
+              )}
               <button className="btn btn-primary" onClick={exit}>Zurück zum Rezept</button>
             </div>
           )}
@@ -3692,6 +4298,7 @@ function CookingModePage({ id, query }) {
 }
 
 // ===== pages/RecipeFormPage.jsx =====
+
 
 
 
@@ -3752,6 +4359,8 @@ function Section({ number, title, hint, children }) {
 function RecipeFormPage({ id }) {
   const { recipes, categories, addRecipe, updateRecipe, toast, loading } = useStore();
   const existing = id ? recipes.find((r) => r.id === id) : null;
+  const { ready } = useAuth();
+  const { canCreate, canEdit } = usePermissions();
 
   const initial = useMemo(() => toForm(existing), [id, !!existing]);
   const [form, setForm] = useState(initial);
@@ -3794,6 +4403,31 @@ function RecipeFormPage({ id }) {
   if (id && !existing) {
     if (loading) return <div className="page"><LoadingState /></div>;
     return <div className="page"><EmptyState icon="alert" title="Rezept nicht gefunden" action={<Link to="/rezepte" className="btn btn-primary">Zur Übersicht</Link>} /></div>;
+  }
+  if (!ready) return <div className="page"><LoadingState text="Einen Moment …" /></div>;
+  if (!existing && !canCreate) {
+    return (
+      <div className="page">
+        <EmptyState
+          icon="lock"
+          title="Bitte melde dich an"
+          text="Rezepte erstellen können nur angemeldete Köche. Deine Rezepte sehen dann du und deine bestätigten Follower."
+          action={<Link to="/anmelden" className="btn btn-primary"><Icon name="user" size={17} /> Anmelden oder registrieren</Link>}
+        />
+      </div>
+    );
+  }
+  if (existing && !canEdit(existing)) {
+    return (
+      <div className="page">
+        <EmptyState
+          icon="lock"
+          title="Nur eigene Rezepte bearbeiten"
+          text="Dieses Rezept gehört jemand anderem. Mit „Duplizieren“ kannst du eine eigene Kopie anlegen und diese anpassen."
+          action={<Link to={`/rezept/${existing.id}`} className="btn btn-primary">Zum Rezept</Link>}
+        />
+      </div>
+    );
   }
 
   const set = (key, value) => {
@@ -4132,6 +4766,8 @@ function RecipeFormPage({ id }) {
 
 
 
+
+
 const ACCENTS = {
   olive: { label: 'Olivgrün', color: '#aab86c', ink: '#f3f5e8', fill: '#5c692b', glow: 'rgb(111 125 54 / 0.55)' },
   lime: { label: 'Limette', color: '#b5e655', ink: '#1b2606' },
@@ -4157,6 +4793,7 @@ function Toggle({ checked, onChange, label, hint }) {
 function SettingsPage() {
   const { settings, updateSettings, exportData, importData, uploadLocalRecipes, resetToSamples, clearAll, recipes, categories, toast, online, legacyCount } = useStore();
   const fileRef = useRef(null);
+  const { canCreate } = usePermissions();
   const [confirm, setConfirm] = useState(null); // 'reset' | 'clear'
   const [busy, setBusy] = useState(false);
 
@@ -4250,7 +4887,7 @@ function SettingsPage() {
         <h2><Icon name={online ? 'users' : 'lock'} size={18} /> Speicherort</h2>
         {online ? (
           <p className="muted small">
-            Verbunden mit der Online-Datenbank: Rezepte, Kategorien und Fotos sind für alle sichtbar und von allen bearbeitbar.
+            Verbunden mit der Online-Datenbank. Deine Rezepte sehen nur du und deine bestätigten Follower; ändern kannst nur du sie.
             Favoriten, Einkaufsliste und Einstellungen bleiben nur in diesem Browser.
           </p>
         ) : (
@@ -4262,11 +4899,15 @@ function SettingsPage() {
           <div className="setting-row">
             <div>
               <strong>{legacyCount} lokale Rezepte gefunden</strong>
-              <p className="muted small">Diese Rezepte liegen noch nur in diesem Browser. Hochladen, damit alle sie sehen.</p>
+              <p className="muted small">Diese Rezepte liegen noch nur in diesem Browser. Hochladen, um sie als deine Rezepte zu speichern.</p>
             </div>
-            <button className="btn btn-primary" disabled={busy} onClick={() => run(uploadLocalRecipes, 'Lokale Rezepte hochgeladen')}>
-              <Icon name="upload" size={17} /> {busy ? 'Wird hochgeladen …' : 'Hochladen'}
-            </button>
+            {canCreate ? (
+              <button className="btn btn-primary" disabled={busy} onClick={() => run(uploadLocalRecipes, 'Lokale Rezepte hochgeladen')}>
+                <Icon name="upload" size={17} /> {busy ? 'Wird hochgeladen …' : 'Hochladen'}
+              </button>
+            ) : (
+              <Link to="/anmelden" className="btn btn-outline"><Icon name="user" size={17} /> Zum Hochladen anmelden</Link>
+            )}
           </div>
         )}
       </section>
@@ -4278,22 +4919,25 @@ function SettingsPage() {
         </p>
         <div className="row-buttons">
           <button className="btn btn-outline" onClick={doExport}><Icon name="download" size={17} /> Backup exportieren</button>
-          <button className="btn btn-outline" onClick={() => fileRef.current.click()} disabled={busy}><Icon name="upload" size={17} /> Backup importieren</button>
+          {canCreate && <button className="btn btn-outline" onClick={() => fileRef.current.click()} disabled={busy}><Icon name="upload" size={17} /> Backup importieren</button>}
           <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={doImport} />
         </div>
-        <div className="row-buttons">
-          <button className="btn btn-ghost" onClick={() => setConfirm('reset')}><Icon name="refresh" size={17} /> Beispielrezepte wiederherstellen</button>
-          {!online && <button className="btn btn-ghost danger-text" onClick={() => setConfirm('clear')}><Icon name="trash" size={17} /> Alle Daten löschen</button>}
-        </div>
+        {online && <p className="muted small">Ein importiertes Backup wird zu deinen eigenen Rezepten.</p>}
+        {!online && (
+          <div className="row-buttons">
+            <button className="btn btn-ghost" onClick={() => setConfirm('reset')}><Icon name="refresh" size={17} /> Beispielrezepte wiederherstellen</button>
+            <button className="btn btn-ghost danger-text" onClick={() => setConfirm('clear')}><Icon name="trash" size={17} /> Alle Daten löschen</button>
+          </div>
+        )}
       </section>
 
       <section className="card settings-card info-card">
         <h2><Icon name="lock" size={18} /> Datenschutz</h2>
         {online ? (
           <p className="muted">
-            Rezepte, Kategorien und Fotos werden in einer <strong>öffentlichen Online-Datenbank</strong> (Supabase) gespeichert.
-            Alle, die den Link kennen, können sie sehen, ändern und löschen – bitte keine privaten Daten eintragen.
-            Erstelle regelmäßig ein Backup, falls etwas versehentlich gelöscht wird.
+            Rezepte und Fotos werden in einer Online-Datenbank (Supabase) gespeichert. Deine Rezepte sehen nur du und
+            Personen, deren Folgeanfrage du bestätigt hast; ändern und löschen kannst nur du sie. Dein Profil (Name, Bild,
+            Beschreibung) ist für alle sichtbar, deine E-Mail-Adresse nicht. Kategorien sind gemeinsam für alle.
           </p>
         ) : (
           <p className="muted">
@@ -4330,7 +4974,859 @@ function SettingsPage() {
   );
 }
 
+// ===== pages/AuthPage.jsx =====
+
+
+
+
+
+
+
+const MIN_PASSWORD = 8;
+const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+
+function PasswordInput({ value, onChange, autoComplete, label, invalid }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <label className="field">
+      <span className="label">{label}</span>
+      <span className="password-field">
+        <input
+          type={visible ? 'text' : 'password'}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          autoComplete={autoComplete}
+          aria-invalid={invalid}
+        />
+        <button type="button" className="icon-btn sm" onClick={() => setVisible((v) => !v)} aria-label={visible ? 'Passwort verbergen' : 'Passwort anzeigen'}>
+          <Icon name={visible ? 'eyeOff' : 'eye'} size={17} />
+        </button>
+      </span>
+    </label>
+  );
+}
+
+function AuthPage({ query }) {
+  const { available, ready, user, signIn, signUp, resendConfirmation } = useAuth();
+  const { toast } = useStore();
+  const [mode, setMode] = useState(query.get('modus') === 'registrieren' ? 'register' : 'login');
+  const [displayName, setDisplayName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [password2, setPassword2] = useState('');
+  const [error, setError] = useState(null); // { field?, text, resend? }
+  const [busy, setBusy] = useState(false);
+  const [sentTo, setSentTo] = useState('');
+
+  // Wer schon angemeldet ist, kommt zurück dorthin, wo er herkam
+  useEffect(() => {
+    if (ready && user) navigate(lastPathOutside('/anmelden', '/'), { replace: true });
+  }, [ready, user]);
+
+  if (!available) {
+    return (
+      <div className="page">
+        <EmptyState icon="user" title="Anmeldung nicht verfügbar" text="Für Benutzerkonten wird die Online-Datenbank benötigt (siehe README)." />
+      </div>
+    );
+  }
+  if (!ready) return <div className="page"><LoadingState text="Einen Moment …" /></div>;
+
+  const switchMode = (next) => {
+    setMode(next);
+    setError(null);
+    setPassword('');
+    setPassword2('');
+  };
+
+  const validate = () => {
+    if (mode === 'register' && displayName.trim().length < PROFILE_NAME_MIN) {
+      return { field: 'name', text: `Bitte gib einen Anzeigenamen mit mindestens ${PROFILE_NAME_MIN} Zeichen ein.` };
+    }
+    if (!isEmail(email.trim())) return { field: 'email', text: 'Bitte gib eine gültige E-Mail-Adresse ein.' };
+    if (!password) return { field: 'password', text: 'Bitte gib dein Passwort ein.' };
+    if (mode === 'register') {
+      if (password.length < MIN_PASSWORD) return { field: 'password', text: `Das Passwort braucht mindestens ${MIN_PASSWORD} Zeichen.` };
+      if (password !== password2) return { field: 'password2', text: 'Die Passwörter stimmen nicht überein.' };
+    }
+    return null;
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const problem = validate();
+    setError(problem);
+    if (problem) return;
+    setBusy(true);
+    try {
+      if (mode === 'login') {
+        await signIn(email.trim(), password);
+        toast('Willkommen zurück!');
+      } else {
+        const { needsConfirmation } = await signUp(email.trim(), password, displayName.trim().replace(/\s+/g, ' '));
+        if (needsConfirmation) setSentTo(email.trim());
+        else toast('Konto erstellt – willkommen bei iCook!');
+      }
+    } catch (err) {
+      const text = authErrorMessage(err);
+      setError({ text, resend: /email not confirmed/i.test(err?.message || '') });
+    }
+    setBusy(false);
+  };
+
+  const resend = async (address) => {
+    setBusy(true);
+    try {
+      await resendConfirmation(address);
+      toast('Bestätigungs-Mail erneut gesendet');
+    } catch (err) {
+      toast(authErrorMessage(err), 'error');
+    }
+    setBusy(false);
+  };
+
+  if (sentTo) {
+    return (
+      <div className="page auth-page">
+        <section className="card auth-card">
+          <div className="auth-head">
+            <span className="auth-icon"><Icon name="mail" size={24} /></span>
+            <h1>Fast geschafft!</h1>
+            <p className="muted">
+              Wir haben dir eine E-Mail an <strong className="auth-email">{sentTo}</strong> geschickt.
+              Klicke auf den Link darin, um dein Konto zu bestätigen.
+            </p>
+          </div>
+          <p className="muted small center">Keine Mail bekommen? Schau auch im Spam-Ordner nach.</p>
+          <button className="btn btn-outline btn-block" onClick={() => resend(sentTo)} disabled={busy}>
+            <Icon name="refresh" size={16} /> E-Mail erneut senden
+          </button>
+          <button className="btn btn-ghost btn-block" onClick={() => { setSentTo(''); switchMode('login'); }}>
+            Zur Anmeldung
+          </button>
+        </section>
+      </div>
+    );
+  }
+
+  const register = mode === 'register';
+
+  return (
+    <div className="page auth-page">
+      <section className="card auth-card">
+        <div className="auth-head">
+          <span className="auth-icon"><Icon name="chef" size={24} /></span>
+          <h1>{register ? 'Konto erstellen' : 'Willkommen zurück'}</h1>
+          <p className="muted">{register ? 'Registriere dich mit E-Mail und Passwort.' : 'Melde dich mit deiner E-Mail-Adresse an.'}</p>
+        </div>
+
+        <div className="segmented auth-tabs" role="tablist" aria-label="Anmelden oder registrieren">
+          <button type="button" role="tab" aria-selected={!register} className={!register ? 'active' : ''} onClick={() => switchMode('login')}>Anmelden</button>
+          <button type="button" role="tab" aria-selected={register} className={register ? 'active' : ''} onClick={() => switchMode('register')}>Registrieren</button>
+        </div>
+
+        <form className="form-stack" onSubmit={submit} noValidate>
+          {register && (
+            <label className="field">
+              <span className="label">Anzeigename</span>
+              <input
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                maxLength={PROFILE_NAME_MAX}
+                autoComplete="nickname"
+                placeholder="So sehen dich andere, z. B. Pasta-Paula"
+                aria-invalid={error?.field === 'name'}
+              />
+            </label>
+          )}
+          <label className="field">
+            <span className="label">E-Mail</span>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+              placeholder="name@beispiel.de"
+              aria-invalid={error?.field === 'email'}
+              autoFocus
+            />
+          </label>
+          <PasswordInput
+            label={register ? `Passwort (mind. ${MIN_PASSWORD} Zeichen)` : 'Passwort'}
+            value={password}
+            onChange={setPassword}
+            autoComplete={register ? 'new-password' : 'current-password'}
+            invalid={error?.field === 'password'}
+          />
+          {register && (
+            <PasswordInput
+              label="Passwort wiederholen"
+              value={password2}
+              onChange={setPassword2}
+              autoComplete="new-password"
+              invalid={error?.field === 'password2'}
+            />
+          )}
+
+          {error && (
+            <div className="form-error" role="alert">
+              <Icon name="alert" size={16} />
+              <span>
+                {error.text}
+                {error.resend && (
+                  <> <button type="button" className="link-btn" onClick={() => resend(email.trim())} disabled={busy}>Mail erneut senden</button></>
+                )}
+              </span>
+            </div>
+          )}
+
+          <button type="submit" className="btn btn-primary btn-lg btn-block" disabled={busy}>
+            {busy ? 'Einen Moment …' : register ? 'Konto erstellen' : 'Anmelden'}
+          </button>
+        </form>
+
+        <p className="muted small auth-switch">
+          {register ? 'Schon ein Konto?' : 'Noch kein Konto?'}{' '}
+          <button type="button" className="link-btn" onClick={() => switchMode(register ? 'login' : 'register')}>
+            {register ? 'Anmelden' : 'Jetzt registrieren'}
+          </button>
+        </p>
+      </section>
+    </div>
+  );
+}
+
+// ===== pages/AccountPage.jsx =====
+
+
+
+
+
+
+
+const formatDate = (iso) =>
+  iso ? new Date(iso).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) : '–';
+
+function AccountPage() {
+  const { available, ready, user, signOut } = useAuth();
+  const { toast } = useStore();
+  const { own, setupMissing } = useProfiles();
+  const [busy, setBusy] = useState(false);
+
+  if (!available) {
+    return (
+      <div className="page">
+        <EmptyState icon="user" title="Konten nicht verfügbar" text="Für Benutzerkonten wird die Online-Datenbank benötigt (siehe README)." />
+      </div>
+    );
+  }
+  if (!ready) return <div className="page"><LoadingState text="Einen Moment …" /></div>;
+  if (!user) {
+    return (
+      <div className="page">
+        <EmptyState
+          icon="user"
+          title="Du bist nicht angemeldet"
+          text="Melde dich an oder erstelle ein kostenloses Konto."
+          action={<Link to="/anmelden" className="btn btn-primary"><Icon name="user" size={17} /> Anmelden</Link>}
+        />
+      </div>
+    );
+  }
+
+  const logout = async () => {
+    setBusy(true);
+    await signOut();
+    toast('Du bist abgemeldet');
+    navigate('/', { replace: true });
+  };
+
+  return (
+    <div className="page narrow">
+      <PageHeader title="Mein Konto" subtitle="Deine Anmeldedaten bei iCook." />
+
+      <section className="card settings-card">
+        <div className="account-head">
+          <Avatar profile={own || { display_name: user.email }} size={56} />
+          <div className="account-who">
+            {own && <p className="account-name">{own.display_name}</p>}
+            <p className={own ? 'muted small account-email-sub' : 'account-email'}>{user.email}</p>
+            <p className="muted small">Angemeldet mit E-Mail und Passwort · deine E-Mail-Adresse ist für andere nicht sichtbar</p>
+          </div>
+        </div>
+        {own && (
+          <div className="account-links">
+            <Link to={`/profil/${user.id}`} className="btn btn-outline btn-sm"><Icon name="user" size={16} /> Mein Profil</Link>
+            <Link to="/profil/bearbeiten" className="btn btn-ghost btn-sm"><Icon name="edit" size={16} /> Profil bearbeiten</Link>
+          </div>
+        )}
+        {setupMissing && (
+          <p className="muted small"><Icon name="info" size={14} /> Profile sind in der Datenbank noch nicht eingerichtet (supabase/profiles.sql).</p>
+        )}
+        <dl className="account-facts">
+          <div className="fact"><Icon name="user" /><dt className="fact-label">Mitglied seit</dt><dd>{formatDate(user.created_at)}</dd></div>
+          <div className="fact"><Icon name="clock" /><dt className="fact-label">Letzte Anmeldung</dt><dd>{formatDate(user.last_sign_in_at)}</dd></div>
+          <div className="fact"><Icon name="check" /><dt className="fact-label">E-Mail bestätigt</dt><dd>{user.email_confirmed_at ? 'Ja' : 'Nein'}</dd></div>
+        </dl>
+        <p className="muted small">
+          Du bleibst auf diesem Gerät angemeldet, bis du dich abmeldest. Dein Passwort wird nur verschlüsselt (gehasht) bei
+          unserem Datenbankanbieter gespeichert – niemand kann es einsehen.
+        </p>
+        <div>
+          <button className="btn btn-outline" onClick={logout} disabled={busy}>
+            <Icon name="logout" size={17} /> {busy ? 'Wird abgemeldet …' : 'Abmelden'}
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+// ===== pages/ProfilePage.jsx =====
+
+
+
+
+
+
+
+
+const monthYear = (iso) => (iso ? new Date(iso).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' }) : '–');
+
+// Eine Person in den Listen (Anfragen, Follower, Ich folge)
+function PersonRow({ id, note, children }) {
+  const { byId } = useProfiles();
+  const p = byId[id];
+  return (
+    <li className="person-row">
+      <Link to={`/profil/${id}`} className="person-link">
+        <Avatar profile={p} size={44} />
+        <span className="person-text">
+          <strong>{p?.display_name || 'Unbekannt'}</strong>
+          {note && <span className="muted small">{note}</span>}
+        </span>
+      </Link>
+      <div className="person-actions">{children}</div>
+    </li>
+  );
+}
+
+// Eigenes Profil: offene Anfragen, Follower und Personen, denen man folgt
+function FollowPanel({ ask, act }) {
+  const { incoming, followers, following, outgoing } = useProfiles();
+  // Solange nichts gewählt ist: offene Anfragen zuerst (sie werden erst nachgeladen)
+  const [chosen, setTab] = useState(null);
+  const tab = chosen ?? (incoming.length ? 'requests' : 'followers');
+  const tabs = [
+    { key: 'requests', label: 'Anfragen', count: incoming.length },
+    { key: 'followers', label: 'Follower', count: followers.length },
+    { key: 'following', label: 'Ich folge', count: following.length + outgoing.length },
+  ];
+
+  let list;
+  if (tab === 'requests') {
+    list = incoming.length ? incoming.map((f) => (
+      <PersonRow key={f.follower_id} id={f.follower_id} note="möchte dir folgen">
+        <button className="btn btn-primary btn-sm" onClick={() => act('accept', f.follower_id)}><Icon name="check" size={15} /> Annehmen</button>
+        <button className="btn btn-ghost btn-sm" onClick={() => act('reject', f.follower_id)}>Ablehnen</button>
+      </PersonRow>
+    )) : null;
+  } else if (tab === 'followers') {
+    list = followers.length ? followers.map((f) => (
+      <PersonRow key={f.follower_id} id={f.follower_id} note="sieht deine Rezepte">
+        <button className="btn btn-ghost btn-sm" onClick={() => ask('removeFollower', f.follower_id)}>Entfernen</button>
+      </PersonRow>
+    )) : null;
+  } else {
+    const rows = [
+      ...outgoing.map((f) => (
+        <PersonRow key={f.following_id} id={f.following_id} note="Anfrage wartet auf Bestätigung">
+          <button className="btn btn-ghost btn-sm" onClick={() => act('cancel', f.following_id)}>Zurückziehen</button>
+        </PersonRow>
+      )),
+      ...following.map((f) => (
+        <PersonRow key={f.following_id} id={f.following_id} note="du siehst die Rezepte">
+          <button className="btn btn-ghost btn-sm" onClick={() => ask('unfollow', f.following_id)}>Entfolgen</button>
+        </PersonRow>
+      )),
+    ];
+    list = rows.length ? rows : null;
+  }
+
+  const empty = {
+    requests: 'Keine offenen Anfragen. Wer dir folgen möchte, erscheint hier.',
+    followers: 'Noch keine Follower. Nur bestätigte Follower sehen deine Rezepte.',
+    following: 'Du folgst noch niemandem. Unter „Köche finden“ kannst du andere suchen.',
+  }[tab];
+
+  return (
+    <section className="card follow-panel">
+      <div className="segmented follow-tabs" role="tablist" aria-label="Community">
+        {tabs.map((t) => (
+          <button key={t.key} role="tab" aria-selected={tab === t.key} className={tab === t.key ? 'active' : ''} onClick={() => setTab(t.key)}>
+            {t.label}
+            <span className={`tab-count ${t.key === 'requests' && t.count ? 'hot' : ''}`}>{t.count}</span>
+          </button>
+        ))}
+      </div>
+      {list ? <ul className="person-list">{list}</ul> : (
+        <p className="muted small follow-empty">
+          {empty} {tab === 'following' && <Link to="/koeche" className="link-btn">Köche finden</Link>}
+        </p>
+      )}
+    </section>
+  );
+}
+
+// Folgen-Knopf auf fremden Profilen
+function FollowButton({ out, onFollow, onCancel, onUnfollow }) {
+  if (out === 'accepted') {
+    return <button className="btn btn-outline" onClick={onUnfollow}><Icon name="check" size={16} /> Du folgst</button>;
+  }
+  if (out === 'pending') {
+    return <button className="btn btn-outline" onClick={onCancel} title="Anfrage zurückziehen"><Icon name="clock" size={16} /> Angefragt</button>;
+  }
+  return <button className="btn btn-primary" onClick={onFollow}><Icon name="plus" size={16} /> Folgen</button>;
+}
+
+function ProfilePage({ id }) {
+  const { recipes, loading, toast } = useStore();
+  const { user } = useAuth();
+  const profiles = useProfiles();
+  const { available, setupMissing, followsMissing, byId, load, relation, canSeeRecipesOf, followers, following } = profiles;
+  const [confirm, setConfirm] = useState(null); // { kind, id }
+  const profile = byId[id];
+
+  useEffect(() => { load([id]); }, [id, load]);
+
+  const own = user?.id === id;
+  const visible = canSeeRecipesOf(id);
+  const created = useMemo(
+    () => (visible ? recipes.filter((r) => r.ownerId === id).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)) : []),
+    [recipes, id, visible]
+  );
+
+  if (setupMissing) return <div className="page"><ProfilesSetupNotice /></div>;
+  if (!available) {
+    return <div className="page"><EmptyState icon="user" title="Profile nicht verfügbar" text="Für Profile wird die Online-Datenbank benötigt (siehe README)." /></div>;
+  }
+  if (profile === undefined) return <div className="page"><LoadingState text="Profil wird geladen …" /></div>;
+  if (profile === null) {
+    return (
+      <div className="page">
+        <EmptyState
+          icon="user"
+          title="Profil nicht gefunden"
+          text="Dieses Profil gibt es nicht (mehr)."
+          action={<Link to="/koeche" className="btn btn-primary"><Icon name="search" size={17} /> Köche finden</Link>}
+        />
+      </div>
+    );
+  }
+
+  const nameOf = (pid) => byId[pid]?.display_name || 'Diese Person';
+  const name = profile.display_name;
+  const rel = own || !user ? { outgoing: null, incoming: null } : relation(id);
+
+  // Aktionen mit passender Rückmeldung
+  const ACTIONS = {
+    follow: { run: profiles.requestFollow, done: (pid) => `Folgeanfrage an ${nameOf(pid)} gesendet` },
+    cancel: { run: profiles.unfollow, done: () => 'Anfrage zurückgezogen' },
+    unfollow: { run: profiles.unfollow, done: (pid) => `Du folgst ${nameOf(pid)} nicht mehr` },
+    accept: { run: profiles.acceptFollower, done: (pid) => `${nameOf(pid)} folgt dir jetzt` },
+    reject: { run: profiles.removeFollower, done: () => 'Anfrage abgelehnt' },
+    removeFollower: { run: profiles.removeFollower, done: (pid) => `${nameOf(pid)} wurde als Follower entfernt` },
+  };
+  const act = async (kind, pid) => {
+    try {
+      await ACTIONS[kind].run(pid);
+      toast(ACTIONS[kind].done(pid));
+    } catch {
+      toast('Das hat nicht geklappt – bitte erneut versuchen.', 'error');
+    }
+  };
+  const ask = (kind, pid) => setConfirm({ kind, id: pid });
+  const CONFIRMS = {
+    unfollow: (pid) => ({ title: `${nameOf(pid)} entfolgen?`, message: `Du siehst die Rezepte von ${nameOf(pid)} dann nicht mehr. Zum erneuten Folgen ist wieder eine Bestätigung nötig.`, label: 'Entfolgen' }),
+    removeFollower: (pid) => ({ title: 'Follower entfernen?', message: `${nameOf(pid)} sieht deine Rezepte dann nicht mehr. ${nameOf(pid)} wird darüber nicht benachrichtigt.`, label: 'Entfernen' }),
+  };
+
+  let recipeBody;
+  if (visible) {
+    recipeBody = loading ? <LoadingState /> : created.length ? (
+      <div className="recipe-grid">{created.map((r) => <RecipeCard key={r.id} recipe={r} />)}</div>
+    ) : (
+      <EmptyState
+        icon="book"
+        title="Noch keine Rezepte"
+        text={own ? 'Deine Rezepte erscheinen hier. Sehen können sie nur du und deine bestätigten Follower.' : `${name} hat noch keine Rezepte erstellt.`}
+        action={own && <Link to="/neu" className="btn btn-primary"><Icon name="plus" size={17} /> Rezept hinzufügen</Link>}
+      />
+    );
+  } else {
+    recipeBody = (
+      <EmptyState
+        icon="lock"
+        title="Diese Rezepte sind privat"
+        text={!user
+          ? `Melde dich an und folge ${name}, um die Rezepte zu sehen.`
+          : rel.outgoing === 'pending'
+            ? `Deine Anfrage wartet auf Bestätigung. Sobald ${name} sie annimmt, siehst du hier die Rezepte.`
+            : `Folge ${name}, um die Rezepte zu sehen. ${name} muss deine Anfrage zuerst bestätigen.`}
+        action={!user && <Link to="/anmelden" className="btn btn-primary"><Icon name="user" size={17} /> Anmelden</Link>}
+      />
+    );
+  }
+
+  const c = confirm && CONFIRMS[confirm.kind](confirm.id);
+
+  return (
+    <div className="page">
+      {rel.incoming === 'pending' && (
+        <div className="card follow-request-banner" role="status">
+          <Avatar profile={profile} size={36} />
+          <span><strong>{name}</strong> möchte dir folgen.</span>
+          <div className="person-actions">
+            <button className="btn btn-primary btn-sm" onClick={() => act('accept', id)}><Icon name="check" size={15} /> Annehmen</button>
+            <button className="btn btn-ghost btn-sm" onClick={() => act('reject', id)}>Ablehnen</button>
+          </div>
+        </div>
+      )}
+
+      <section className="card profile-hero">
+        <Avatar profile={profile} size={112} className="profile-avatar" />
+        <div className="profile-info">
+          <span className="eyebrow">{own ? 'Dein Profil' : 'Koch-Profil'}</span>
+          <h1>{name}</h1>
+          {profile.bio
+            ? <p className="profile-bio">{profile.bio}</p>
+            : own && <p className="muted">Noch keine Beschreibung – erzähl den anderen etwas über dich!</p>}
+          <div className="profile-stats">
+            {visible && <span><Icon name="book" size={15} /> {created.length} {created.length === 1 ? 'Rezept' : 'Rezepte'}</span>}
+            {own && <span><Icon name="users" size={15} /> {followers.length} Follower</span>}
+            {own && <span><Icon name="heart" size={15} /> folgt {following.length}</span>}
+            <span><Icon name="user" size={15} /> Dabei seit {monthYear(profile.created_at)}</span>
+            {rel.incoming === 'accepted' && <span className="follows-you">Folgt dir</span>}
+          </div>
+        </div>
+        <div className="profile-actions">
+          {own ? (
+            <>
+              <Link to="/profil/bearbeiten" className="btn btn-outline"><Icon name="edit" size={16} /> Profil bearbeiten</Link>
+              <Link to="/konto" className="btn btn-ghost"><Icon name="settings" size={16} /> Konto</Link>
+            </>
+          ) : user && !followsMissing ? (
+            <>
+              <FollowButton
+                out={rel.outgoing}
+                onFollow={() => act('follow', id)}
+                onCancel={() => act('cancel', id)}
+                onUnfollow={() => ask('unfollow', id)}
+              />
+              {rel.incoming === 'accepted' && (
+                <button className="btn btn-ghost btn-sm" onClick={() => ask('removeFollower', id)}>Als Follower entfernen</button>
+              )}
+            </>
+          ) : null}
+        </div>
+      </section>
+
+      {own && (followsMissing ? <ProfilesSetupNotice file="follows.sql" /> : <FollowPanel ask={ask} act={act} />)}
+
+      <section className="section">
+        <div className="section-head">
+          <div>
+            <h2>{own ? 'Deine Rezepte' : `Rezepte von ${name}`}</h2>
+            {visible && <p className="section-sub">{own ? 'Sichtbar für dich und deine bestätigten Follower.' : `Du siehst sie, weil ${name} deine Anfrage bestätigt hat.`}</p>}
+          </div>
+        </div>
+        {recipeBody}
+      </section>
+
+      {c && (
+        <ConfirmDialog
+          title={c.title}
+          message={c.message}
+          confirmLabel={c.label}
+          onConfirm={() => { act(confirm.kind, confirm.id); setConfirm(null); }}
+          onCancel={() => setConfirm(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+// ===== pages/ProfileEditPage.jsx =====
+
+
+
+
+
+
+
+
+
+function ProfileEditPage() {
+  const { toast } = useStore();
+  const { available: authAvailable, ready, user } = useAuth();
+  const { setupMissing, own, updateProfile } = useProfiles();
+  const [form, setForm] = useState(null);
+  const [framing, setFraming] = useState(null); // data:-URL des gewählten Fotos
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(null); // { field?, text }
+  const fileRef = useRef(null);
+
+  // Formular einmal mit dem gespeicherten Profil füllen
+  useEffect(() => {
+    if (own && !form) setForm({ name: own.display_name, bio: own.bio || '', avatar: own.avatar_url || null });
+  }, [own]);
+
+  if (!authAvailable) {
+    return <div className="page"><EmptyState icon="user" title="Profile nicht verfügbar" text="Für Profile wird die Online-Datenbank benötigt (siehe README)." /></div>;
+  }
+  if (!ready) return <div className="page"><LoadingState text="Einen Moment …" /></div>;
+  if (!user) {
+    return (
+      <div className="page">
+        <EmptyState
+          icon="user"
+          title="Du bist nicht angemeldet"
+          text="Melde dich an, um dein Profil zu bearbeiten."
+          action={<Link to="/anmelden" className="btn btn-primary"><Icon name="user" size={17} /> Anmelden</Link>}
+        />
+      </div>
+    );
+  }
+  if (setupMissing) return <div className="page"><ProfilesSetupNotice /></div>;
+  if (!form) return <div className="page"><LoadingState text="Profil wird geladen …" /></div>;
+
+  const set = (patch) => setForm((f) => ({ ...f, ...patch }));
+
+  const onFile = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) return toast('Bitte eine Bilddatei wählen', 'error');
+    try {
+      setFraming(await resizeImage(file, 1000));
+    } catch {
+      toast('Das Bild konnte nicht gelesen werden', 'error');
+    }
+  };
+
+  const onFramed = async (frame) => {
+    try {
+      set({ avatar: await cropImage(framing, frame) });
+    } catch {
+      toast('Das Bild konnte nicht zugeschnitten werden', 'error');
+    }
+    setFraming(null);
+  };
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const name = form.name.trim().replace(/\s+/g, ' ');
+    if (name.length < PROFILE_NAME_MIN) {
+      return setError({ field: 'name', text: `Der Anzeigename braucht mindestens ${PROFILE_NAME_MIN} Zeichen.` });
+    }
+    setError(null);
+    setBusy(true);
+    try {
+      await updateProfile({ displayName: name, bio: form.bio.trim(), avatar: form.avatar });
+      toast('Profil gespeichert');
+      navigate(`/profil/${user.id}`, { replace: true });
+    } catch {
+      setError({ text: 'Speichern fehlgeschlagen – bitte Verbindung prüfen und erneut versuchen.' });
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="page narrow">
+      <PageHeader title="Profil bearbeiten" subtitle="So sehen dich andere Köche bei iCook." />
+
+      <form className="card settings-card profile-form" onSubmit={submit} noValidate>
+        <div className="avatar-field">
+          <Avatar profile={{ display_name: form.name, avatar_url: form.avatar }} size={96} />
+          <div className="avatar-field-actions">
+            <button type="button" className="btn btn-outline btn-sm" onClick={() => fileRef.current.click()}>
+              <Icon name="image" size={16} /> {form.avatar ? 'Foto ändern' : 'Profilbild wählen'}
+            </button>
+            {form.avatar && (
+              <button type="button" className="btn btn-ghost btn-sm danger-text" onClick={() => set({ avatar: null })}>Entfernen</button>
+            )}
+            <span className="muted small">Optional · JPG, PNG oder WebP</span>
+          </div>
+          <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
+        </div>
+
+        <label className="field">
+          <span className="label">Anzeigename</span>
+          <input
+            value={form.name}
+            onChange={(e) => set({ name: e.target.value })}
+            maxLength={PROFILE_NAME_MAX}
+            placeholder="z. B. Pasta-Paula"
+            aria-invalid={error?.field === 'name'}
+            autoComplete="nickname"
+          />
+          <span className="muted small">Unter diesem Namen finden dich andere in der Suche.</span>
+        </label>
+
+        <label className="field">
+          <span className="label">Über mich</span>
+          <textarea
+            value={form.bio}
+            onChange={(e) => set({ bio: e.target.value })}
+            maxLength={PROFILE_BIO_MAX}
+            rows={3}
+            placeholder="Was kochst du am liebsten?"
+          />
+          <span className="muted small char-count">{form.bio.length}/{PROFILE_BIO_MAX}</span>
+        </label>
+
+        {error && (
+          <div className="form-error" role="alert">
+            <Icon name="alert" size={16} />
+            <span>{error.text}</span>
+          </div>
+        )}
+
+        <div className="form-actions">
+          <Link to={`/profil/${user.id}`} className="btn btn-ghost">Abbrechen</Link>
+          <button type="submit" className="btn btn-primary" disabled={busy}>
+            <Icon name="check" size={17} /> {busy ? 'Wird gespeichert …' : 'Speichern'}
+          </button>
+        </div>
+      </form>
+
+      {framing && (
+        <ImageFramer
+          src={framing}
+          aspect={1}
+          round
+          wide={false}
+          title="Profilbild zuschneiden"
+          onSave={onFramed}
+          onCancel={() => setFraming(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+// ===== pages/UsersPage.jsx =====
+
+
+
+
+
+
+// Andere Nutzer:innen anhand ihres Anzeigenamens finden
+function UsersPage() {
+  const { user } = useAuth();
+  const { available, setupMissing, search, relation } = useProfiles();
+  const [term, setTerm] = useState('');
+  const [results, setResults] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  // Kurz warten, bis fertig getippt ist – nicht bei jedem Buchstaben eine Anfrage
+  useEffect(() => {
+    if (!available) return undefined;
+    let alive = true;
+    const timer = setTimeout(() => {
+      search(term)
+        .then((list) => { if (alive) { setResults(list); setFailed(false); } })
+        .catch(() => { if (alive) setFailed(true); });
+    }, term.trim() ? 250 : 0);
+    return () => { alive = false; clearTimeout(timer); };
+  }, [term, available]);
+
+  // Kurzinfo je Person: wie stehe ich zu ihr?
+  const statusOf = (p) => {
+    if (user?.id === p.id) return 'Das bist du';
+    if (user) {
+      const rel = relation(p.id);
+      if (rel.incoming === 'pending') return 'Möchte dir folgen';
+      if (rel.outgoing === 'accepted') return rel.incoming === 'accepted' ? 'Ihr folgt euch' : 'Du folgst';
+      if (rel.outgoing === 'pending') return 'Angefragt';
+      if (rel.incoming === 'accepted') return 'Folgt dir';
+    }
+    return `Dabei seit ${new Date(p.created_at).toLocaleDateString('de-DE', { month: 'long', year: 'numeric' })}`;
+  };
+
+  if (setupMissing) return <div className="page"><ProfilesSetupNotice /></div>;
+  if (!available) {
+    return <div className="page"><EmptyState icon="users" title="Nutzersuche nicht verfügbar" text="Dafür wird die Online-Datenbank benötigt (siehe README)." /></div>;
+  }
+
+  const searching = term.trim();
+
+  let body;
+  if (failed) {
+    body = <EmptyState icon="alert" title="Suche gerade nicht möglich" text="Bitte Verbindung prüfen und erneut versuchen." />;
+  } else if (!results) {
+    body = <LoadingState text="Köche werden gesucht …" />;
+  } else if (!results.length) {
+    body = searching
+      ? <EmptyState icon="search" title="Niemand gefunden" text={`Niemand heißt „${searching}“ – versuch es mit einem anderen Namen.`} />
+      : <EmptyState icon="users" title="Noch keine Mitglieder" text="Sobald sich jemand registriert, erscheint das Profil hier." />;
+  } else {
+    body = (
+      <>
+        <p className="muted small user-results-label">
+          {searching ? `${results.length} Treffer` : 'Neu dabei'}
+        </p>
+        <ul className="user-grid">
+          {results.map((p) => {
+            return (
+              <li key={p.id}>
+                <Link to={`/profil/${p.id}`} className="user-card">
+                  <Avatar profile={p} size={52} />
+                  <span className="user-card-text">
+                    <strong>{p.display_name}</strong>
+                    <span className="muted small">{statusOf(p)}</span>
+                  </span>
+                  <Icon name="chevronRight" size={18} />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    );
+  }
+
+  return (
+    <div className="page">
+      <PageHeader title="Köche finden" subtitle="Entdecke andere Hobbyköche und ihre Rezepte." />
+      <div className="search-bar big user-search">
+        <Icon name="search" />
+        <input
+          type="search"
+          value={term}
+          onChange={(e) => setTerm(e.target.value)}
+          placeholder="Nach Namen suchen …"
+          aria-label="Nach Namen suchen"
+          autoFocus
+        />
+        {term && (
+          <button className="icon-btn sm" onClick={() => setTerm('')} aria-label="Suche leeren"><Icon name="x" size={16} /></button>
+        )}
+      </div>
+      {body}
+    </div>
+  );
+}
+
 // ===== App.jsx =====
+
+
+
+
+
+
+
 
 
 
@@ -4354,6 +5850,11 @@ function Routes({ path, query }) {
   if (path === '/kategorien') return <CategoriesPage />;
   if (path === '/einkaufsliste') return <ShoppingListPage />;
   if (path === '/einstellungen') return <SettingsPage />;
+  if (path === '/anmelden') return <AuthPage query={query} />;
+  if (path === '/konto') return <AccountPage />;
+  if (path === '/koeche') return <UsersPage />;
+  if (path === '/profil/bearbeiten') return <ProfileEditPage />;
+  if ((m = matchRoute('/profil/:id', path))) return <ProfilePage key={m.id} id={m.id} />;
   if (path === '/neu') return <RecipeFormPage key="new" />;
   if ((m = matchRoute('/rezept/:id/bearbeiten', path))) return <RecipeFormPage key={m.id} id={m.id} />;
   if ((m = matchRoute('/rezept/:id', path))) return <RecipeDetailPage key={m.id} id={m.id} />;
@@ -4397,7 +5898,11 @@ function Shell() {
 function App() {
   return (
     <StoreProvider>
-      <Shell />
+      <AuthProvider>
+        <ProfilesProvider>
+          <Shell />
+        </ProfilesProvider>
+      </AuthProvider>
     </StoreProvider>
   );
 }

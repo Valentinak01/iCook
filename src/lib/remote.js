@@ -6,8 +6,9 @@ export const isOnline = !!supabaseClient;
 
 const IMAGE_BUCKET = 'recipe-images';
 
-// Favorit und „zuletzt angesehen“ sind persönlich und werden nie geteilt
-const sharedPart = ({ favorite, lastUsedAt, ...rest }) => rest;
+// Favorit und „zuletzt angesehen“ sind persönlich und werden nie geteilt.
+// Die Ersteller:in (ownerId) setzt die Datenbank selbst – sie steht nicht im JSON.
+const sharedPart = ({ favorite, lastUsedAt, ownerId, ...rest }) => rest;
 
 async function uploadImage(dataUrl, recipeId) {
   const blob = await (await fetch(dataUrl)).blob();
@@ -17,12 +18,12 @@ async function uploadImage(dataUrl, recipeId) {
   return supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
 
-const fromRecipeRow = (row) => ({ ...row.data, id: row.id });
+const fromRecipeRow = (row) => ({ ...row.data, id: row.id, ownerId: row.created_by ?? null });
 const fromCategoryRow = (row) => ({ ...row.data, id: row.id, position: row.position });
 
 export const remote = {
   async fetchRecipes() {
-    const { data, error } = await supabaseClient.from('recipes').select('id, data');
+    const { data, error } = await supabaseClient.from('recipes').select('*'); // * statt fester Spalten: klappt auch, solange profiles.sql noch nicht ausgeführt ist
     if (error) throw error;
     return data.map(fromRecipeRow);
   },

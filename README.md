@@ -49,18 +49,34 @@ src/
 ## Gemeinsames Rezeptbuch (Online-Datenbank)
 
 Ohne Einrichtung speichert iCook alles nur im jeweiligen Browser. Mit einer kostenlosen
-[Supabase](https://supabase.com)-Datenbank sind Rezepte, Kategorien und Fotos für **alle** sichtbar
-und von **allen** bearbeitbar (ohne Anmeldung). Favoriten, Einkaufsliste und Einstellungen bleiben persönlich im Browser.
+[Supabase](https://supabase.com)-Datenbank gibt es Konten: Rezepte erstellen nur Angemeldete, ändern und löschen
+nur die eigenen, und sehen können sie nur die Ersteller:in und bestätigte Follower. Favoriten, Einkaufsliste und
+Einstellungen bleiben persönlich im Browser.
 
 1. Auf supabase.com ein kostenloses Konto und ein Projekt anlegen (Region z. B. *Frankfurt*).
 2. Im Dashboard **SQL Editor** öffnen, den Inhalt von `supabase/schema.sql` einfügen und **Run** klicken.
 3. Unter **Project Settings → API** die *Project URL* und den *anon public* Key kopieren und in
    `src/config.js` eintragen. **Niemals** den `service_role`-Key verwenden.
 4. Committen und pushen – GitHub Pages veröffentlicht die neue Version automatisch.
-5. Beim ersten Öffnen legt die App die Beispielrezepte an. Eigene Rezepte aus dem Browser lassen sich unter
-   **Einstellungen → Speicherort → Hochladen** übertragen.
+5. Eigene Rezepte aus dem Browser lassen sich angemeldet unter **Einstellungen → Speicherort → Hochladen** übertragen.
+6. Für Konten, Profile und Nutzersuche zusätzlich `supabase/profiles.sql` und danach `supabase/follows.sql`
+   im **SQL Editor** ausführen und unter
+   **Authentication → URL Configuration** die Adresse der App als *Site URL* und als *Redirect URL* (mit `/**` am Ende,
+   außerdem `http://localhost:5173/**`) eintragen.
 
-Hinweise: Alle, die den Link kennen, können Rezepte ändern und löschen – regelmäßig ein Backup exportieren.
+### Konten und Profile
+
+- Registrierung mit Anzeigename, E-Mail und Passwort (Passwörter speichert nur Supabase, gehasht mit bcrypt).
+- Jedes Konto hat ein öffentliches Profil (`#/profil/<id>`) mit Anzeigename, optionalem Profilbild und kurzer Beschreibung,
+  bearbeitbar unter `#/profil/bearbeiten`. Die E-Mail-Adresse ist für andere nicht sichtbar.
+- Rezepte, die angemeldet erstellt werden, bekommen ihre Ersteller:in; das setzt die Datenbank selbst und es lässt sich
+  nicht nachträglich ändern. Ältere oder ohne Anmeldung angelegte Rezepte haben keine Angabe.
+- Unter **Köche finden** (`#/koeche`) lassen sich andere nach ihrem Namen suchen.
+- **Folgen mit Bestätigung:** Folgeanfrage senden, die andere Person nimmt an oder lehnt ab. Erst danach sind ihre
+  Rezepte sichtbar. Entfolgen und Follower entfernen jederzeit. Im eigenen Profil: offene Anfragen, Follower, Ich folge.
+- Rezepte ohne Ersteller:in (z. B. die Beispielrezepte) sind für alle sichtbar, aber von niemandem änderbar.
+
+Hinweise: Kategorien sind weiterhin gemeinsam für alle bearbeitbar.
 Kostenlose Supabase-Projekte pausieren nach etwa einer Woche ohne Nutzung und lassen sich im Dashboard wieder starten.
 
 ## Grenzen des Prototyps

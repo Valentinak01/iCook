@@ -123,6 +123,20 @@ export function RecipeImage({ recipe, className = '' }) {
   );
 }
 
+// Profilbild oder Anfangsbuchstabe des Namens
+export function Avatar({ profile, size = 40, className = '' }) {
+  const style = { width: size, height: size, fontSize: Math.round(size * 0.44) };
+  if (profile?.avatar_url) {
+    return <img className={`avatar ${className}`} src={profile.avatar_url} alt="" style={style} loading="lazy" />;
+  }
+  const initial = (profile?.display_name || '').trim()[0];
+  return (
+    <span className={`avatar ${className}`} style={style} aria-hidden="true">
+      {initial || <Icon name="user" size={Math.round(size * 0.5)} />}
+    </span>
+  );
+}
+
 export function CategoryTag({ category, small = false, onClick, active = false }) {
   if (!category) return null;
   const Tag = onClick ? 'button' : 'span';

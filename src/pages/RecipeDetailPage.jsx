@@ -1,14 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import ImageFramer from '../components/ImageFramer.jsx';
-import { CategoryTag, ConfirmDialog, EmptyState, LoadingState, RecipeImage, Stars, Stepper } from '../components/ui.jsx';
+import { Avatar, CategoryTag, ConfirmDialog, EmptyState, LoadingState, RecipeImage, Stars, Stepper } from '../components/ui.jsx';
 import { Link, lastPathOutside, navigate } from '../router.jsx';
 import { useStore } from '../store.jsx';
+import { useProfiles } from '../lib/profiles.jsx';
+import { usePermissions } from '../lib/auth.jsx';
 import { formatMinutes, prettyAmount, recipeToText, resizeImage, scaledAmount, totalTime } from '../utils.js';
 
 export default function RecipeDetailPage({ id }) {
   const { recipes, categories, settings, toggleFavorite, updateRecipe, deleteRecipe, duplicateRecipe, markUsed, addRecipesToShopping, toast, loading } = useStore();
   const recipe = recipes.find((r) => r.id === id);
+  const { byId } = useProfiles();
+  const author = recipe?.ownerId ? byId[recipe.ownerId] : null;
+  const { canCreate, canEdit } = usePermissions();
+  const mine = canEdit(recipe);
 
   const [servings, setServings] = useState(recipe?.servings || 2);
   const [checked, setChecked] = useState({});
@@ -142,13 +148,13 @@ export default function RecipeDetailPage({ id }) {
       <div
         ref={heroRef}
         className={`detail-hero ${dragOver ? 'drag-over' : ''}`}
-        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-        onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDragOver(false); }}
-        onDrop={onDrop}
+        onDragOver={mine ? (e) => { e.preventDefault(); setDragOver(true); } : undefined}
+        onDragLeave={mine ? (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDragOver(false); } : undefined}
+        onDrop={mine ? onDrop : undefined}
       >
         <RecipeImage recipe={recipe} className="hero-main" />
         <div className="hero-shade" />
-        {!recipe.image && (
+        {mine && !recipe.image && (
           <button className="btn hero-add-image" onClick={() => fileRef.current.click()} disabled={imageBusy}>
             <Icon name="image" size={18} /> {imageBusy ? 'Wird geladen …' : 'Foto hinzufügen'}
           </button>
@@ -164,7 +170,7 @@ export default function RecipeDetailPage({ id }) {
             <Icon name="arrowLeft" />
           </button>
           <div className="hero-tools">
-            {recipe.image && (
+            {mine && recipe.image && (
               <>
                 <button className="icon-btn glass" onClick={() => setFraming({ src: recipe.image, initial: recipe.imageFrame, isNew: false })} aria-label="Ausschnitt anpassen" title="Ausschnitt anpassen">
                   <Icon name="move" />
@@ -193,6 +199,14 @@ export default function RecipeDetailPage({ id }) {
           {recipe.rating > 0 && <Stars value={recipe.rating} size={16} />}
         </div>
 
+        {author && (
+          <Link to={`/profil/${author.id}`} className="author-line">
+            <Avatar profile={author} size={32} />
+            <span>Rezept von <strong>{author.display_name}</strong></span>
+            <Icon name="chevronRight" size={16} />
+          </Link>
+        )}
+
         {cats.length > 0 && (
           <div className="chip-row wrap">
             {cats.map((c) => <CategoryTag key={c.id} category={c} small onClick={() => navigate(`/rezepte?kat=${c.id}`)} />)}
@@ -213,10 +227,10 @@ export default function RecipeDetailPage({ id }) {
           <Link to={`/rezept/${recipe.id}/kochen?portionen=${servings}`} className="btn btn-primary btn-lg">
             <Icon name="play" size={18} /> Kochmodus starten
           </Link>
-          <Link to={`/rezept/${recipe.id}/bearbeiten`} className="btn btn-outline"><Icon name="edit" size={17} /> Bearbeiten</Link>
-          <button className="btn btn-outline" onClick={duplicate}><Icon name="copy" size={17} /> Duplizieren</button>
+          {mine && <Link to={`/rezept/${recipe.id}/bearbeiten`} className="btn btn-outline"><Icon name="edit" size={17} /> Bearbeiten</Link>}
+          {canCreate && <button className="btn btn-outline" onClick={duplicate}><Icon name="copy" size={17} /> {mine ? 'Duplizieren' : 'Als eigenes Rezept kopieren'}</button>}
           <button className="btn btn-outline" onClick={share}><Icon name="share" size={17} /> Teilen</button>
-          <button className="btn btn-outline danger-text" onClick={() => setConfirmDelete(true)}><Icon name="trash" size={17} /> Löschen</button>
+          {mine && <button className="btn btn-outline danger-text" onClick={() => setConfirmDelete(true)}><Icon name="trash" size={17} /> Löschen</button>}
         </div>
 
         <div className="detail-grid">
@@ -284,23 +298,36 @@ export default function RecipeDetailPage({ id }) {
               <p className="pre">{recipe.notes}</p>
             </section>
           )}
-          <section className="card experience">
-            <h2>Meine Erfahrung</h2>
-            <div className="rating-row">
-              <span className="muted small">Bewertung</span>
-              <Stars value={recipe.rating || 0} onChange={(v) => updateRecipe(recipe.id, { rating: v })} />
-            </div>
-            <textarea
-              rows={3}
-              value={experience}
-              onChange={(e) => setExperience(e.target.value)}
-              placeholder="z. B. „Beim nächsten Mal mehr Knoblauch“"
-              aria-label="Eigene Erfahrung"
-            />
-            <button className="btn btn-outline btn-sm" onClick={saveExperience} disabled={experience === (recipe.experience || '')}>
-              Notiz speichern
-            </button>
-          </section>
+          {mine ? (
+            <section className="card experience">
+              <h2>Meine Erfahrung</h2>
+              <div className="rating-row">
+                <span className="muted small">Bewertung</span>
+                <Stars value={recipe.rating || 0} onChange={(v) => updateRecipe(recipe.id, { rating: v })} />
+              </div>
+              <textarea
+                rows={3}
+                value={experience}
+                onChange={(e) => setExperience(e.target.value)}
+                placeholder="z. B. „Beim nächsten Mal mehr Knoblauch“"
+                aria-label="Eigene Erfahrung"
+              />
+              <button className="btn btn-outline btn-sm" onClick={saveExperience} disabled={experience === (recipe.experience || '')}>
+                Notiz speichern
+              </button>
+            </section>
+          ) : (recipe.rating > 0 || recipe.experience) ? (
+            <section className="card experience">
+              <h2>{author ? `Erfahrung von ${author.display_name}` : 'Erfahrung'}</h2>
+              {recipe.rating > 0 && (
+                <div className="rating-row">
+                  <span className="muted small">Bewertung</span>
+                  <Stars value={recipe.rating} />
+                </div>
+              )}
+              {recipe.experience && <p className="pre">{recipe.experience}</p>}
+            </section>
+          ) : null}
         </div>
       </div>
       </div>

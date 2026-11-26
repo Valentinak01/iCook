@@ -1,6 +1,7 @@
 -- iCook: einmal im Supabase-Dashboard unter "SQL Editor" einfügen und mit "Run" ausführen.
 -- Legt die Tabellen, die Zugriffsregeln, den Fotospeicher und die Live-Updates an.
 -- Zugriff: ALLE dürfen ohne Anmeldung lesen, anlegen, ändern und löschen.
+-- Danach für Konten und Profile zusätzlich profiles.sql ausführen.
 
 -- ---------- Tabellen (jede Zeile enthält das komplette Objekt als JSON) ----------
 create table if not exists public.recipes (
