@@ -15,6 +15,13 @@ export const capitalize = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 export const ALLERGENS = ['Gluten', 'Milch', 'Ei', 'Nüsse', 'Erdnüsse', 'Soja', 'Fisch', 'Krebstiere', 'Sellerie', 'Senf', 'Sesam'];
 
 export const CATEGORY_COLORS = ['#5fd3a3', '#b5e655', '#a3b65a', '#d0546e', '#f2a65a', '#f6d365', '#6cb8ff', '#a78bfa', '#f472b6', '#94a3b8'];
+export const CATEGORY_COLORS_DARK = ['#1f6f4a', '#3f5f2a', '#5c692b', '#1d6b73', '#24497a', '#3b2f7a', '#5b2a6e', '#4d0027', '#8a1c2b', '#9a4a1f', '#6b4226', '#8a6d14', '#3d4449'];
+export const COLOR_NAMES = {
+  '#5fd3a3': 'Mint', '#b5e655': 'Limette', '#a3b65a': 'Hellgrün', '#d0546e': 'Himbeere', '#f2a65a': 'Orange', '#f6d365': 'Gelb',
+  '#6cb8ff': 'Himmelblau', '#a78bfa': 'Lavendel', '#f472b6': 'Pink', '#94a3b8': 'Grau',
+  '#1f6f4a': 'Dunkelgrün', '#3f5f2a': 'Waldgrün', '#5c692b': 'Oliv', '#1d6b73': 'Petrol', '#24497a': 'Marineblau', '#3b2f7a': 'Indigo',
+  '#5b2a6e': 'Aubergine', '#4d0027': 'Burgundy', '#8a1c2b': 'Weinrot', '#9a4a1f': 'Rost', '#6b4226': 'Schokobraun', '#8a6d14': 'Senf', '#3d4449': 'Anthrazit',
+};
 
 // "1,5" | "1/2" | "1 1/2" | "½" -> Zahl oder null
 export function parseAmount(text) {

@@ -11,6 +11,7 @@ SRC = ROOT / "src"
 ORDER = [
     "utils.js",
     "data/sampleData.js",
+    "data/emojis.js",
     "config.js",
     "lib/supabase.js",
     "lib/remote.js",
@@ -18,6 +19,7 @@ ORDER = [
     "router.jsx",
     "lib/auth.jsx",
     "lib/profiles.jsx",
+    "lib/speech.js",
     "components/Icon.jsx",
     "components/ui.jsx",
     "components/ImageFramer.jsx",

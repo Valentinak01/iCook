@@ -6,6 +6,7 @@ import { CategoryTag, EmptyState, LoadingState, PageHeader, Stepper } from '../c
 import { Link, navigate, setNavigationBlocker } from '../router.jsx';
 import { useStore } from '../store.jsx';
 import { useAuth, usePermissions } from '../lib/auth.jsx';
+import { appendSpoken, useDictation } from '../lib/speech.js';
 import { ALLERGENS, DIFFICULTIES, capitalize, UNITS, formatMinutes, frameStyle, isSimilarTitle, parseAmount, parseIngredientLine, resizeImage, uid } from '../utils.js';
 
 const emptyIngredient = () => ({ id: uid(), amountText: '', unit: 'g', name: '' });
@@ -57,6 +58,28 @@ function Section({ number, title, hint, children }) {
   );
 }
 
+function MicButton({ active, onClick }) {
+  return (
+    <button type="button" className={`btn btn-sm mic-btn ${active ? 'recording' : 'btn-ghost'}`} onClick={onClick} aria-pressed={active}>
+      {active ? <><span className="rec-dot" aria-hidden="true" /> Aufnahme beenden</> : <><Icon name="mic" size={16} /> Einsprechen</>}
+    </button>
+  );
+}
+
+function DictationLive({ interim, hint }) {
+  return (
+    <div className="dictation-live">
+      <span className="rec-dot" aria-hidden="true" />
+      <div className="dictation-text">
+        <strong role="status">Ich höre zu …</strong>
+        {interim && <span className="dictation-interim">{interim}</span>}
+        <span className="muted tiny">{hint} Den Text kannst du jederzeit oben korrigieren.</span>
+        <span className="muted tiny">Die Erkennung übernimmt dein Browser (Chrome und Edge schicken die Aufnahme dafür an Google bzw. Microsoft).</span>
+      </div>
+    </div>
+  );
+}
+
 export default function RecipeFormPage({ id }) {
   const { recipes, categories, addRecipe, updateRecipe, toast, loading } = useStore();
   const existing = id ? recipes.find((r) => r.id === id) : null;
@@ -74,6 +97,11 @@ export default function RecipeFormPage({ id }) {
   const [framing, setFraming] = useState(null); // { src, initial }
   const titleRef = useRef(null);
   const fileRef = useRef(null);
+  // Spracheingabe: Erkanntes landet im Textfeld unter „Aus Text einfügen“ und bleibt dort bearbeitbar
+  const dictation = useDictation({
+    onText: (key, text) => setBulk((b) => (b[key] === null ? b : { ...b, [key]: appendSpoken(key, b[key], text) })),
+    onError: (msg) => toast(msg, 'error'),
+  });
 
   const dirty = JSON.stringify(form) !== JSON.stringify(initial);
   const dirtyRef = useRef(dirty);
@@ -170,8 +198,29 @@ export default function RecipeFormPage({ id }) {
     setImageBusy(false);
   };
 
+  const toggleDictation = (key) => {
+    if (dictation.active === key) return dictation.stop();
+    // Neue Aufnahme bei der Zubereitung beginnt mit einem neuen Schritt
+    setBulk((b) => {
+      const text = b[key] ?? '';
+      return { ...b, [key]: key === 'steps' && text && !text.endsWith('\n') ? `${text}\n` : text };
+    });
+    dictation.start(key);
+  };
+
+  const toggleBulk = (key) => {
+    if (bulk[key] !== null && dictation.active === key) dictation.stop();
+    setBulk((b) => ({ ...b, [key]: b[key] === null ? '' : null }));
+  };
+
   const applyBulk = (key) => {
-    const lines = (bulk[key] || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    let text = bulk[key] || '';
+    if (dictation.active === key) {
+      // Was gerade noch erkannt wird, nicht verlieren
+      if (dictation.interim) text = appendSpoken(key, text, dictation.interim);
+      dictation.stop();
+    }
+    const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
     if (!lines.length) return setBulk((b) => ({ ...b, [key]: null }));
     const items = key === 'ingredients'
       ? lines.map(parseIngredientLine).filter(Boolean).map((p) => ({
@@ -384,13 +433,17 @@ export default function RecipeFormPage({ id }) {
           <button type="button" className="btn btn-outline btn-sm" onClick={() => set('ingredients', [...form.ingredients, emptyIngredient()])}>
             <Icon name="plus" size={16} /> Zutat hinzufügen
           </button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setBulk((b) => ({ ...b, ingredients: b.ingredients === null ? '' : null }))}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => toggleBulk('ingredients')}>
             <Icon name="note" size={16} /> Aus Text einfügen
           </button>
+          <MicButton active={dictation.active === 'ingredients'} onClick={() => toggleDictation('ingredients')} />
         </div>
         {bulk.ingredients !== null && (
           <div className="bulk">
-            <textarea rows={5} autoFocus value={bulk.ingredients} onChange={(e) => setBulk((b) => ({ ...b, ingredients: e.target.value }))} placeholder={'Eine Zutat pro Zeile, z. B.\n200 g Spaghetti\n2 EL Olivenöl\nSalz nach Geschmack'} />
+            <textarea rows={5} autoFocus={dictation.active !== 'ingredients'} value={bulk.ingredients} onChange={(e) => setBulk((b) => ({ ...b, ingredients: e.target.value }))} placeholder={dictation.active === 'ingredients' ? 'Sprich jetzt, z. B. „200 Gramm Spaghetti, zwei Esslöffel Olivenöl, Salz“ …' : 'Eine Zutat pro Zeile, z. B.\n200 g Spaghetti\n2 EL Olivenöl\nSalz nach Geschmack'} />
+            {dictation.active === 'ingredients' && (
+              <DictationLive interim={dictation.interim} hint="Zähl die Zutaten nacheinander auf – mit kurzer Pause oder „Komma“ dazwischen." />
+            )}
             <button type="button" className="btn btn-primary btn-sm" onClick={() => applyBulk('ingredients')}>Übernehmen & prüfen</button>
           </div>
         )}
@@ -414,13 +467,17 @@ export default function RecipeFormPage({ id }) {
           <button type="button" className="btn btn-outline btn-sm" onClick={() => set('steps', [...form.steps, emptyStep()])}>
             <Icon name="plus" size={16} /> Schritt hinzufügen
           </button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setBulk((b) => ({ ...b, steps: b.steps === null ? '' : null }))}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => toggleBulk('steps')}>
             <Icon name="note" size={16} /> Aus Text einfügen
           </button>
+          <MicButton active={dictation.active === 'steps'} onClick={() => toggleDictation('steps')} />
         </div>
         {bulk.steps !== null && (
           <div className="bulk">
-            <textarea rows={5} autoFocus value={bulk.steps} onChange={(e) => setBulk((b) => ({ ...b, steps: e.target.value }))} placeholder={'Ein Schritt pro Zeile …'} />
+            <textarea rows={5} autoFocus={dictation.active !== 'steps'} value={bulk.steps} onChange={(e) => setBulk((b) => ({ ...b, steps: e.target.value }))} placeholder={dictation.active === 'steps' ? 'Sprich jetzt, z. B. „Zwiebeln schälen und würfeln – nächster Schritt – in Öl anbraten“ …' : 'Ein Schritt pro Zeile …'} />
+            {dictation.active === 'steps' && (
+              <DictationLive interim={dictation.interim} hint="Sag „nächster Schritt“, um einen neuen Schritt zu beginnen." />
+            )}
             <button type="button" className="btn btn-primary btn-sm" onClick={() => applyBulk('steps')}>Übernehmen & prüfen</button>
           </div>
         )}

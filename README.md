@@ -26,11 +26,11 @@ Nach Änderungen im Code die Vorschau-Datei neu erzeugen: `python build-standalo
 | Startseite | Begrüßung „Was kochen wir heute?“, Suche, Kategorie-Chips, Zuletzt gekocht, Favoriten, Neu hinzugefügt, „Überrasch mich“ |
 | Alle Rezepte | Karten- oder Listenansicht, Suche nach Titel/Beschreibung/Kategorie, Zutatensuche („Ich habe …“), Filter nach Kategorien, Zeit, Schwierigkeit, Favoriten, Sortierung |
 | Kategorien | Erstellen, umbenennen, Symbol und Farbe wählen, sortieren, löschen; Gruppen (Herkunft, Mahlzeit, …) |
-| Rezept anlegen/bearbeiten | Abschnitte 1–6, Pflichtfeld Titel, Foto-Upload (wird verkleinert), Zutaten mit Menge/Einheit, Schritte sortierbar, Text-Import für Zutaten und Schritte, Allergene, Hinweis auf ähnliche Titel, Warnung bei ungespeicherten Änderungen |
+| Rezept anlegen/bearbeiten | Abschnitte 1–6, Pflichtfeld Titel, Foto-Upload (wird verkleinert), Zutaten mit Menge/Einheit, Schritte sortierbar, Text-Import für Zutaten und Schritte, Spracheingabe per Mikrofon (Chrome, Edge, Safari), Allergene, Hinweis auf ähnliche Titel, Warnung bei ungespeicherten Änderungen |
 | Detailseite | Großes Bild, Favorit, Tags, Kurzinfos, Portionsrechner mit Einheiten-Umrechnung, Zutaten abhaken, Schritte abhaken, Notizen, Bewertung, eigene Erfahrungen, Bearbeiten/Duplizieren/Teilen/Löschen |
 | Kochmodus | Großer Text, Schritt für Schritt (auch per Pfeiltasten), Zutaten einblendbar, Bildschirm bleibt aktiv (Wake Lock) |
 | Einkaufsliste | Rezepte mit Portionen hinzufügen, gleiche Zutaten werden zusammengeführt, manuelle Einträge, abhaken |
-| Einstellungen | Akzentfarbe (Mint, Limette, Oliv, Burgundy), Standardansicht, Einheiten-Umrechnung, JSON-Backup exportieren/importieren, Beispieldaten zurücksetzen |
+| Einstellungen | Farbschema (Olivgrün oder Burgundy, jeweils mit Schwarz), Standardansicht, Einheiten-Umrechnung, JSON-Backup exportieren/importieren, Beispieldaten zurücksetzen |
 
 ## Projektstruktur
 

@@ -7,7 +7,7 @@
 <title>iCook – Dein digitales Rezeptbuch</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-/* ============ iCook – Olive & Schwarz ============ */
+/* ============ iCook – Olive & Schwarz (oder Burgundy & Schwarz) ============ */
 :root {
   color-scheme: dark;
   --bg: #0a0d09;
@@ -24,6 +24,17 @@
   --accent-ink: #f3f5e8;
   --accent-fill: #5c692b;
   --accent-glow: rgb(111 125 54 / 0.55);
+  /* Hintergrund-Tönung des Farbschemas */
+  --bg-top: #0d120b;
+  --tint-1: rgb(74 96 44 / 0.32);
+  --tint-2: rgb(52 70 32 / 0.22);
+  --sidebar-top: #10150e;
+  --nav-bg: #12180f;
+  --promo-tint: rgb(92 105 43 / .45);
+  --promo-a: #151c11;
+  --promo-b: #0e120b;
+  --sheet-border: rgb(205 223 134 / .12);
+  --placeholder: #687060;
   --danger: #ff7a7a;
   --warn: #f2b45a;
   --star: #f6c453;
@@ -35,14 +46,42 @@
   --sidebar: 248px;
 }
 
+/* Farbschema Burgundy: Buttons in #4d0027, dezente Tönung auf Schwarz */
+:root[data-accent="burgundy"] {
+  --bg: #0a0708;
+  --bg-2: #0f0a0c;
+  --surface: #160e11;
+  --surface-2: #1e1317;
+  --surface-3: #2a1a20;
+  --border: #25161c;
+  --border-strong: #36212a;
+  --text: #f5eef1;
+  --text-2: #d0c1c7;
+  --muted: #95858c;
+  --accent: #d07fa6;
+  --accent-ink: #fbeef4;
+  --accent-fill: #4d0027;
+  --accent-glow: rgb(140 16 78 / 0.55);
+  --bg-top: #12080d;
+  --tint-1: rgb(77 0 39 / 0.42);
+  --tint-2: rgb(77 0 39 / 0.24);
+  --sidebar-top: #13090e;
+  --nav-bg: #160c11;
+  --promo-tint: rgb(77 0 39 / .6);
+  --promo-a: #1c0d14;
+  --promo-b: #0f080b;
+  --sheet-border: rgb(208 127 166 / .14);
+  --placeholder: #725f67;
+}
+
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background:
-    radial-gradient(900px 520px at 90% -8%, rgb(74 96 44 / 0.32), transparent 65%),
-    radial-gradient(700px 500px at -10% 105%, rgb(52 70 32 / 0.22), transparent 60%),
-    linear-gradient(180deg, #0d120b, var(--bg) 40%);
+    radial-gradient(900px 520px at 90% -8%, var(--tint-1), transparent 65%),
+    radial-gradient(700px 500px at -10% 105%, var(--tint-2), transparent 60%),
+    linear-gradient(180deg, var(--bg-top), var(--bg) 40%);
   background-attachment: fixed;
   color: var(--text);
   font-family: var(--font);
@@ -160,7 +199,7 @@ input:not([type=checkbox]):not([type=file]), select, textarea {
   padding: 11px 14px; outline: none; transition: border-color .15s, box-shadow .15s;
 }
 textarea { resize: vertical; min-height: 44px; }
-input::placeholder, textarea::placeholder { color: #687060; }
+input::placeholder, textarea::placeholder { color: var(--placeholder); }
 input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 input[aria-invalid=true], input.invalid { border-color: var(--danger); }
 select { appearance: none; padding-right: 32px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
@@ -305,6 +344,29 @@ img.recipe-img { transform: scale(var(--zoom, 1)); }
 .icon-choice { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-2); font-size: 1.1rem; }
 .icon-choice.active { border-color: var(--accent); background: var(--surface-3); }
 .icon-input { width: 70px !important; text-align: center; }
+/* Kategorie-Symbol: eigenes Emoji, Themen und Raster */
+.emoji-current { display: flex; align-items: center; gap: 10px; }
+.emoji-big {
+  width: 48px; height: 48px; flex: none; display: grid; place-items: center; font-size: 1.7rem;
+  border-radius: 14px; background: var(--surface-3); border: 1px solid var(--accent);
+}
+.emoji-own { flex: 1; min-width: 0; font-size: 1rem; }
+.emoji-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 1px 6px; scrollbar-width: thin; }
+.emoji-tabs .chip { flex: none; white-space: nowrap; }
+.emoji-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px;
+  max-height: 188px; overflow-y: auto; padding: 2px; overscroll-behavior: contain;
+}
+.emoji-grid .icon-choice { width: 100%; height: 40px; font-size: 1.25rem; }
+.emoji-big, .icon-choice { font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; }
+.color-row-label { font-size: .72rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--bg-2) inset; }
+.swatch-custom {
+  position: relative; display: inline-grid; place-items: center; cursor: pointer; color: var(--text-2);
+  background: conic-gradient(#d0546e, #f6d365, #5fd3a3, #6cb8ff, #a78bfa, #d0546e);
+}
+.swatch-custom .icon { background: var(--bg-2); border-radius: 50%; padding: 2px; width: 18px; height: 18px; }
+.swatch-custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; padding: 0; border: 0; }
 .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; display: inline-block; flex-shrink: 0; }
 button.swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--bg-2) inset; }
 
@@ -413,6 +475,30 @@ button.star:hover { transform: scale(1.15); }
 .step-tools { display: flex; flex-direction: column; gap: 2px; }
 .row-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
 .bulk { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.bulk textarea { width: 100%; }
+
+/* Spracheingabe */
+.mic-btn.recording {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+  color: var(--danger);
+}
+.rec-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--danger); flex: none;
+  animation: rec-pulse 1.2s ease-in-out infinite;
+}
+@keyframes rec-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 55%, transparent); }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .rec-dot { animation: none; } }
+.dictation-live {
+  display: flex; gap: 10px; align-items: flex-start; width: 100%;
+  padding: 10px 12px; border-radius: 12px; background: var(--bg-2); border: 1px dashed var(--border-strong);
+}
+.dictation-live .rec-dot { margin-top: 6px; }
+.dictation-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.dictation-interim { color: var(--text-2); font-style: italic; overflow-wrap: anywhere; }
 .category-picker { display: flex; flex-direction: column; gap: 14px; }
 .recipe-form .btn-ghost.btn-sm { align-self: flex-start; }
 
@@ -538,7 +624,7 @@ h2 { font-size: 1.3rem; }
 .logo-tag { font-size: .7rem; font-weight: 500; letter-spacing: .01em; white-space: nowrap; color: var(--muted); margin-top: 4px; }
 .logo-mark { border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); box-shadow: none; }
 
-.sidebar { background: linear-gradient(180deg, #10150e, #0a0d09); border-right-color: var(--border); }
+.sidebar { background: linear-gradient(180deg, var(--sidebar-top), var(--bg)); border-right-color: var(--border); }
 /* Seitenleiste: Gruppen, Icon-Kacheln, aktiver Eintrag mit olivgrüner Kachel und Markierung */
 .sidebar { gap: 22px; }
 .side-nav { gap: 18px; }
@@ -596,7 +682,7 @@ input:not([type=checkbox]):not([type=file]):not([type=range]), select, textarea 
 .step-num { background: color-mix(in srgb, var(--accent) 9%, transparent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
 .empty-icon { border-radius: 50%; }
 
-.detail-sheet { background: color-mix(in srgb, var(--bg) 90%, transparent); border-color: rgb(205 223 134 / .12); }
+.detail-sheet { background: color-mix(in srgb, var(--bg) 90%, transparent); border-color: var(--sheet-border); }
 .modal { border-radius: 26px; border-color: var(--border-strong); background: linear-gradient(180deg, rgb(255 255 255 / .03), transparent 40%), var(--surface); }
 .toast { border-radius: 999px; background: var(--surface-2); }
 .form-footer { border-radius: 999px; background: color-mix(in srgb, var(--surface) 90%, transparent); }
@@ -674,7 +760,7 @@ input:not([type=checkbox]):not([type=file]):not([type=range]), select, textarea 
 .promo {
   margin-top: 56px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px;
   padding: clamp(24px, 3vw, 36px) clamp(24px, 4vw, 44px); border-radius: 30px; border: 1px solid var(--border-strong);
-  background: radial-gradient(80% 140% at 100% 0%, rgb(92 105 43 / .45), transparent 60%), linear-gradient(135deg, #151c11, #0e120b);
+  background: radial-gradient(80% 140% at 100% 0%, var(--promo-tint), transparent 60%), linear-gradient(135deg, var(--promo-a), var(--promo-b));
 }
 .promo-copy { display: flex; gap: 18px; align-items: flex-start; max-width: 640px; }
 .promo-icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--accent-fill); color: var(--accent-ink); }
@@ -885,7 +971,7 @@ img.avatar { object-fit: cover; background: var(--surface-3); }
   .bottom-nav {
     left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 6px;
     border-radius: 28px; border: 1px solid var(--border-strong);
-    background: color-mix(in srgb, #12180f 90%, transparent); box-shadow: 0 22px 44px -18px #000;
+    background: color-mix(in srgb, var(--nav-bg) 90%, transparent); box-shadow: 0 22px 44px -18px #000;
   }
   .bottom-link { border-radius: 22px; }
   .bottom-link.active { background: color-mix(in srgb, var(--accent) 10%, transparent); }
@@ -927,6 +1013,13 @@ const capitalize = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const ALLERGENS = ['Gluten', 'Milch', 'Ei', 'Nüsse', 'Erdnüsse', 'Soja', 'Fisch', 'Krebstiere', 'Sellerie', 'Senf', 'Sesam'];
 
 const CATEGORY_COLORS = ['#5fd3a3', '#b5e655', '#a3b65a', '#d0546e', '#f2a65a', '#f6d365', '#6cb8ff', '#a78bfa', '#f472b6', '#94a3b8'];
+const CATEGORY_COLORS_DARK = ['#1f6f4a', '#3f5f2a', '#5c692b', '#1d6b73', '#24497a', '#3b2f7a', '#5b2a6e', '#4d0027', '#8a1c2b', '#9a4a1f', '#6b4226', '#8a6d14', '#3d4449'];
+const COLOR_NAMES = {
+  '#5fd3a3': 'Mint', '#b5e655': 'Limette', '#a3b65a': 'Hellgrün', '#d0546e': 'Himbeere', '#f2a65a': 'Orange', '#f6d365': 'Gelb',
+  '#6cb8ff': 'Himmelblau', '#a78bfa': 'Lavendel', '#f472b6': 'Pink', '#94a3b8': 'Grau',
+  '#1f6f4a': 'Dunkelgrün', '#3f5f2a': 'Waldgrün', '#5c692b': 'Oliv', '#1d6b73': 'Petrol', '#24497a': 'Marineblau', '#3b2f7a': 'Indigo',
+  '#5b2a6e': 'Aubergine', '#4d0027': 'Burgundy', '#8a1c2b': 'Weinrot', '#9a4a1f': 'Rost', '#6b4226': 'Schokobraun', '#8a6d14': 'Senf', '#3d4449': 'Anthrazit',
+};
 
 // "1,5" | "1/2" | "1 1/2" | "½" -> Zahl oder null
 function parseAmount(text) {
@@ -1503,6 +1596,61 @@ const sampleRecipes = [
     ],
     createdAt: now - 1 * DAY,
   }),
+];
+
+// ===== data/emojis.js =====
+// Emoji-Auswahl für Kategorien, nach Themen sortiert.
+// Dargestellt werden sie mit den Emojis des jeweiligen Geräts – auf iPhone und Mac also im Apple-Stil.
+const EMOJI_GROUPS = [
+  { id: 'beliebt', label: 'Beliebt', emojis: ['🏷️', '🍝', '🍲', '🥗', '🍛', '🍰', '🍳', '🥩', '🐟', '🥕', '🌱', '🔥', '⚡', '🥂', '👵', '🏖️', '🎄', '📦', '🌶️', '🧀', '⭐', '❤️', '🧑‍🍳', '🍽️'] },
+  {
+    id: 'gerichte', label: 'Gerichte',
+    emojis: ['🍝', '🍲', '🥘', '🍛', '🍜', '🍕', '🍔', '🌭', '🌮', '🌯', '🥙', '🧆', '🥪', '🍱', '🍣', '🍤', '🥟', '🍚', '🍙', '🥠', '🍳', '🥚', '🥓', '🥩', '🍗', '🍖', '🐟', '🦐', '🦞', '🦀', '🦑', '🐙', '🦪', '🫕', '🥫', '🧀', '🍞', '🥐', '🥖', '🥨', '🥯', '🫓', '🍟', '🥣', '🥞', '🧇', '🧈', '🍿'],
+  },
+  {
+    id: 'obst', label: 'Obst & Gemüse',
+    emojis: ['🍎', '🍏', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🫐', '🍈', '🍒', '🍑', '🥭', '🍍', '🥥', '🥝', '🍅', '🫒', '🥑', '🍆', '🥔', '🍠', '🥕', '🌽', '🌶️', '🫑', '🥒', '🥬', '🥦', '🧄', '🧅', '🍄', '🥜', '🌰', '🫘', '🌿', '🌱'],
+  },
+  {
+    id: 'suesses', label: 'Süßes & Backen',
+    emojis: ['🍰', '🎂', '🧁', '🥧', '🍮', '🍩', '🍪', '🍫', '🍬', '🍭', '🍯', '🍦', '🍧', '🍨', '🥮', '🍡', '🥞', '🧇', '🥐', '🍞', '🥨', '🌾', '🥛', '🥚'],
+  },
+  {
+    id: 'getraenke', label: 'Getränke',
+    emojis: ['☕', '🍵', '🫖', '🧃', '🥤', '🧋', '🥛', '🍼', '🍷', '🍸', '🍹', '🍺', '🍻', '🥂', '🥃', '🍾', '🧉', '🧊', '🍶', '🫗'],
+  },
+  {
+    id: 'fruehling', label: 'Frühling',
+    emojis: ['🌷', '🌸', '🌼', '🌻', '🌱', '🌿', '🍀', '🐣', '🐥', '🐰', '🥚', '🦋', '🐝', '🌈', '☔', '🌦️', '🍓', '🥬', '🧺', '🪴'],
+  },
+  {
+    id: 'sommer', label: 'Sommer',
+    emojis: ['☀️', '🌞', '🏖️', '🏝️', '⛱️', '🌴', '🌊', '🍉', '🍑', '🍋', '🍦', '🍧', '🍨', '🍹', '🧊', '🍓', '🫐', '🌽', '🔥', '🏕️', '🚤', '🩴', '🕶️', '🍤'],
+  },
+  {
+    id: 'herbst', label: 'Herbst',
+    emojis: ['🍂', '🍁', '🎃', '🍄', '🌰', '🍎', '🍐', '🍇', '🥧', '🌾', '🍠', '🥔', '🦔', '🐿️', '🌧️', '🌫️', '☕', '🍷', '🧅', '🫖'],
+  },
+  {
+    id: 'winter', label: 'Winter',
+    emojis: ['❄️', '☃️', '⛄', '🌨️', '🧣', '🧤', '🎿', '⛷️', '🏔️', '🔥', '🫕', '🍲', '🍵', '☕', '🍊', '🍪', '🌟', '🕯️', '🥶', '🦌'],
+  },
+  {
+    id: 'feste', label: 'Feste & Feiertage',
+    emojis: ['🎄', '🎅', '🤶', '🦌', '🌟', '⭐', '🕯️', '🎁', '🍪', '🔔', '🐣', '🐰', '🥚', '🌷', '🎃', '👻', '🦇', '🦃', '🎆', '🎇', '🥂', '🍾', '🎉', '🎊', '🍀', '💝', '💘', '🌹', '🕎', '🪔', '🌙', '☪️', '🏮', '🧧', '🥮', '🪅', '🤡', '🍺'],
+  },
+  {
+    id: 'anlaesse', label: 'Anlässe',
+    emojis: ['🎂', '🎈', '🥳', '🎉', '💍', '👰', '🤵', '👶', '🍼', '🎓', '🏆', '⚽', '📺', '🎬', '🧺', '🏕️', '💼', '🍱', '🥡', '👨‍👩‍👧‍👦', '👵', '👴', '🧑‍🍳', '❤️', '💑', '🏠', '🚗', '✈️', '🌍', '🎮'],
+  },
+  {
+    id: 'laender', label: 'Länder',
+    emojis: ['🇩🇪', '🇦🇹', '🇨🇭', '🇮🇹', '🇫🇷', '🇪🇸', '🇵🇹', '🇬🇷', '🇹🇷', '🇭🇷', '🇧🇦', '🇷🇸', '🇵🇱', '🇭🇺', '🇬🇧', '🇮🇪', '🇳🇱', '🇸🇪', '🇺🇸', '🇲🇽', '🇧🇷', '🇦🇷', '🇮🇳', '🇨🇳', '🇯🇵', '🇰🇷', '🇹🇭', '🇻🇳', '🇱🇧', '🇲🇦', '🇪🇬', '🇪🇹'],
+  },
+  {
+    id: 'kueche', label: 'Küche & Ernährung',
+    emojis: ['🍽️', '🍴', '🥄', '🔪', '🥢', '🧂', '🫙', '🥡', '📦', '⏱️', '⚡', '💪', '💚', '🌱', '🥦', '🐄', '🐖', '🐔', '🐑', '🐟', '🌾', '🚫', '❄️', '🔥', '♨️', '💰', '🏷️', '📖', '✨', '😋'],
+  },
 ];
 
 // ===== config.js =====
@@ -2419,6 +2567,227 @@ function ProfilesSetupNotice({ file = 'profiles.sql' }) {
   );
 }
 
+// ===== lib/speech.js =====
+// Spracheingabe über die Web Speech API des Browsers (Chrome, Edge, Safari; nicht Firefox).
+// Die Erkennung selbst übernimmt der Browser – Chrome schickt die Aufnahme dafür an Google.
+
+const SpeechRecognitionImpl = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
+// Android-Chrome wiederholt im Dauermodus bereits erkannte Sätze – dort Satz für Satz neu starten
+const SPEECH_SINGLE_SHOT = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+
+const speechSupported = !!SpeechRecognitionImpl;
+
+const SPEECH_ERRORS = {
+  'not-allowed': 'Kein Zugriff aufs Mikrofon. Bitte im Browser (Schloss-Symbol neben der Adresse) erlauben.',
+  'service-not-allowed': 'Die Spracheingabe ist in diesem Browser gesperrt. Probier Chrome, Edge oder Safari.',
+  'audio-capture': 'Kein Mikrofon gefunden.',
+  network: 'Die Spracherkennung ist gerade nicht erreichbar. Bitte Internetverbindung prüfen.',
+  'language-not-supported': 'Deutsche Spracheingabe wird von diesem Browser nicht unterstützt.',
+};
+
+/**
+ * Diktat für mehrere Felder (immer nur eines gleichzeitig).
+ * onText(key, text) bekommt jeden fertig erkannten Abschnitt, onError(meldung) Fehler.
+ */
+function useDictation({ onText, onError }) {
+  const [active, setActive] = useState(null);
+  const [interim, setInterim] = useState('');
+  const activeRef = useRef(null);
+  const recRef = useRef(null);
+  const handlers = useRef({ onText, onError });
+  handlers.current = { onText, onError };
+
+  const listen = useCallback((key) => {
+    const rec = new SpeechRecognitionImpl();
+    rec.lang = 'de-DE';
+    rec.continuous = !SPEECH_SINGLE_SHOT;
+    rec.interimResults = true;
+    rec.onresult = (e) => {
+      let pending = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const text = e.results[i][0].transcript;
+        if (e.results[i].isFinal) {
+          if (text.trim()) handlers.current.onText(key, text.trim());
+        } else pending += text;
+      }
+      if (activeRef.current === key) setInterim(pending.trim());
+    };
+    rec.onerror = (e) => {
+      const msg = SPEECH_ERRORS[e.error];
+      if (!msg) return; // z. B. 'no-speech' oder 'aborted': einfach weiter zuhören
+      handlers.current.onError(msg);
+      activeRef.current = null;
+      setActive(null);
+      setInterim('');
+    };
+    rec.onend = () => {
+      if (recRef.current !== rec) return;
+      // Der Browser beendet die Aufnahme nach Pausen von selbst – solange niemand „Stopp“ gedrückt hat, weiter zuhören
+      if (activeRef.current === key) {
+        try { listen(key); return; } catch { /* fällt unten auf Stopp zurück */ }
+      }
+      recRef.current = null;
+      activeRef.current = null;
+      setActive(null);
+      setInterim('');
+    };
+    recRef.current = rec;
+    rec.start();
+  }, []);
+
+  const stop = useCallback(() => {
+    activeRef.current = null;
+    setActive(null);
+    setInterim('');
+    // stop() statt abort(): zuletzt Gesprochenes wird noch fertig erkannt und geliefert
+    try { recRef.current?.stop(); } catch { /* schon beendet */ }
+  }, []);
+
+  const start = useCallback((key) => {
+    if (!SpeechRecognitionImpl) {
+      handlers.current.onError('Dein Browser unterstützt keine Spracheingabe. Probier Chrome, Edge oder Safari.');
+      return false;
+    }
+    if (recRef.current) {
+      const old = recRef.current;
+      recRef.current = null;
+      try { old.abort(); } catch { /* egal */ }
+    }
+    activeRef.current = key;
+    setActive(key);
+    setInterim('');
+    try {
+      listen(key);
+      return true;
+    } catch {
+      activeRef.current = null;
+      setActive(null);
+      handlers.current.onError('Die Spracheingabe konnte nicht gestartet werden.');
+      return false;
+    }
+  }, [listen]);
+
+  // Seite verlassen: Mikrofon sofort freigeben
+  useEffect(() => () => {
+    activeRef.current = null;
+    const rec = recRef.current;
+    recRef.current = null;
+    try { rec?.abort(); } catch { /* egal */ }
+  }, []);
+
+  return { supported: speechSupported, active, interim, start, stop };
+}
+
+// ---------- Gesprochenes in Zutaten- bzw. Schrittzeilen umwandeln ----------
+
+const SPEECH_NUMBERS = {
+  ein: 1, eine: 1, einen: 1, einem: 1, einer: 1, eins: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7,
+  acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, fünfzehn: 15, zwanzig: 20, dreißig: 30, vierzig: 40, fünfzig: 50,
+  hundert: 100, einhundert: 100, zweihundert: 200, dreihundert: 300, vierhundert: 400, fünfhundert: 500, tausend: 1000,
+};
+const SPEECH_UNITS = [
+  [/^(gramm|gr\.?)$/, 'g'],
+  [/^(kilogramm|kilo)$/, 'kg'],
+  [/^milliliter$/, 'ml'],
+  [/^liter$/, 'l'],
+  [/^(esslöffel|el)$/, 'EL'],
+  [/^(teelöffel|tl)$/, 'TL'],
+  [/^prisen?$/, 'Prise'],
+  [/^stücke?$/, 'Stück'],
+  [/^bunde?$/, 'Bund'],
+  [/^dosen?$/, 'Dose'],
+  [/^(packung|packungen|päckchen|pack|pck\.?)$/, 'Pck.'],
+  [/^tassen?$/, 'Tasse'],
+  [/^zehen?$/, 'Zehe'],
+  [/^scheiben?$/, 'Scheibe'],
+];
+const W = '[A-Za-zÄÖÜäöüß]'; // Buchstabe inkl. Umlaute (\b kennt keine Umlaute)
+const NUM_WORDS = Object.keys(SPEECH_NUMBERS).sort((a, b) => b.length - a.length).join('|');
+const UNIT_WORDS = 'gramm|gr|kilogramm|kilo|milliliter|liter|esslöffel|teelöffel|el|tl|prisen?|stücke?|bunde?|dosen?|packungen|packung|päckchen|pack|tassen?|zehen?|scheiben?';
+const AMOUNT = '\\d+(?:[.,/]\\d+)?';
+
+const speechUnit = (word) => SPEECH_UNITS.find(([re]) => re.test(word.toLowerCase()))?.[1] ?? null;
+const speechWord = (re) => new RegExp(`(^|[^A-Za-zÄÖÜäöüß])(?:${re})(?!${W})`, 'gi');
+
+function speechAmounts(text) {
+  const to = (value) => (_, pre) => `${pre}${value}`;
+  return text
+    // „eineinhalb“, „anderthalb“, „zweieinhalb“, „eine halbe“, „ein Viertel“ …
+    .replace(speechWord('eineinhalb|anderthalb'), to('1,5'))
+    .replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])(${NUM_WORDS})einhalb(?!${W})`, 'gi'), (_, pre, n) => `${pre}${SPEECH_NUMBERS[n.toLowerCase()]},5`)
+    .replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])(?:1|ein|eine|einen|einer|einem)\\s+halbe[nrs]?(?!${W})`, 'gi'), to('1/2'))
+    .replace(new RegExp(`(^\\s*)halbe[nrs]?(?!${W})`, 'i'), to('1/2'))
+    .replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])(?:1|ein|eine|einen)\\s+viertel(?!${W})`, 'gi'), to('1/4'))
+    .replace(speechWord('dreiviertel'), to('3/4'))
+    // Zahlwort direkt vor einer Einheit: „zwei Esslöffel“ → „2 Esslöffel“
+    .replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])(${NUM_WORDS})(?=\\s+(?:${UNIT_WORDS})(?!${W}))`, 'gi'), (_, pre, n) => `${pre}${SPEECH_NUMBERS[n.toLowerCase()]}`);
+}
+
+/** Ein erkannter Abschnitt → Zutatenzeilen wie „200 g Spaghetti“. */
+function speechToIngredientLines(chunk) {
+  const text = speechAmounts(chunk)
+    // Gesprochene oder erkannte Trennungen
+    .replace(speechWord('komma|nächste zutat|neue zeile|und dann|dann|und|sowie|außerdem'), (_, pre) => `${pre}\n`)
+    // Satzzeichen trennen – aber nicht „1,5“ oder Abkürzungen wie „Pck.“
+    .replace(/;|,(?!\d)/g, '\n')
+    .replace(/(\S*)\.(?=\s|$)/g, (all, word) => (/^(pck|gr|ca|bzw|evtl|el|tl)$/i.test(word) ? all : `${word}\n`))
+    // „… Spaghetti 2 EL Olivenöl“: vor einer neuen Mengenangabe trennen
+    .replace(new RegExp(`(${W})\\s+(?=${AMOUNT}\\s*${W})`, 'g'), '$1\n');
+  return text
+    .split('\n')
+    .map((line) => {
+      let l = line.trim();
+      if (!l) return '';
+      // Zahlwort am Zeilenanfang: „zwei Eier“ → „2 Eier“
+      l = l.replace(new RegExp(`^(${NUM_WORDS})(?=\\s)(?!\\s+(?:paar|bisschen|wenig|handvoll|schuss|spritzer)(?!${W}))`, 'i'),(n) => String(SPEECH_NUMBERS[n.toLowerCase()]));
+      // Einheit direkt nach der Menge vereinheitlichen: „200 Gramm“ → „200 g“
+      l = l.replace(new RegExp(`^(${AMOUNT})\\s*(${W}+\\.?)`), (all, amount, word) => {
+        const unit = speechUnit(word);
+        return unit ? `${amount} ${unit}` : all;
+      });
+      return l.charAt(0).toUpperCase() + l.slice(1);
+    })
+    .filter(Boolean);
+}
+
+/**
+ * Ein erkannter Abschnitt → Teile für die Zubereitung. Ein neuer Schritt beginnt nur bei „nächster Schritt“,
+ * „neuer Schritt“, „Schritt 3“ oder „neue Zeile“ – Sprechpausen mitten im Schritt trennen nicht.
+ * Ein leerer erster Teil heißt: mit einem neuen Schritt beginnen.
+ */
+function speechToStepParts(chunk) {
+  return chunk
+    .replace(new RegExp(`(^|[^A-Za-zÄÖÜäöüß])(?:(?:nächster|neuer|erster|zweiter|dritter|vierter|fünfter|sechster|siebter|achter|neunter|zehnter|letzter) schritt|nächster punkt|neue zeile|absatz|schritt\\s+(?:\\d+|${NUM_WORDS}))(?!${W})[.:,]?`, 'gi'), (_, pre) => `${pre}\n`)
+    .split('\n')
+    .map((part) => part.trim());
+}
+
+/** Text des Eingabefelds um einen erkannten Abschnitt ergänzen. */
+function appendSpoken(kind, current, chunk) {
+  let out = current || '';
+  if (kind === 'ingredients') {
+    // Pause mitten in „anderthalb … Liter Milch“: Zeile mit nur einer Menge (ggf. Einheit) weiterführen
+    const lastBreak = out.lastIndexOf('\n');
+    const last = out.slice(lastBreak + 1);
+    const unitsOnly = SPEECH_UNITS.map(([, u]) => u.replace('.', '\\.')).join('|');
+    if (new RegExp(`^${AMOUNT}(?:\\s+(?:${unitsOnly}))?$`).test(last.trim())) {
+      out = out.slice(0, lastBreak + 1);
+      chunk = `${last.trim()} ${chunk}`;
+    }
+    const lines = speechToIngredientLines(chunk);
+    if (!lines.length) return out;
+    if (out && !out.endsWith('\n')) out += '\n';
+    return out + lines.join('\n');
+  }
+  speechToStepParts(chunk).forEach((part, i) => {
+    if (i > 0 && out && !out.endsWith('\n')) out += '\n';
+    if (!part) return;
+    if (!out || out.endsWith('\n')) out += part.charAt(0).toUpperCase() + part.slice(1);
+    else out += ' ' + part;
+  });
+  return out;
+}
+
 // ===== components/Icon.jsx =====
 // Einheitliches, schlankes Icon-Set (Linien-Icons)
 const ICON_PATHS = {
@@ -2438,6 +2807,7 @@ const ICON_PATHS = {
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
   trash: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  mic: '<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   chevronLeft: '<path d="m15 18-6-6 6-6"/>',
   chevronRight: '<path d="m9 18 6-6-6-6"/>',
@@ -2896,7 +3266,20 @@ function RecipeCard({ recipe, layout = 'grid' }) {
 
 
 
-const ICON_SUGGESTIONS = ['🏷️', '🍝', '🍲', '🥗', '🍛', '🍰', '🍳', '🥩', '🐟', '🥕', '🌱', '🔥', '⚡', '🥂', '👵', '🏖️', '🎄', '📦', '🌶️', '🧀'];
+
+
+const CATEGORY_EMOJI_RE = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
+const CATEGORY_PRESET_COLORS = [...CATEGORY_COLORS, ...CATEGORY_COLORS_DARK];
+
+// Letztes Emoji aus einer Eingabe – auch zusammengesetzte wie 🧑‍🍳 oder Flaggen 🇮🇹
+function categoryEmojiFrom(text) {
+  const parts = typeof Intl !== 'undefined' && Intl.Segmenter
+    ? [...new Intl.Segmenter('de', { granularity: 'grapheme' }).segment(text)].map((p) => p.segment)
+    : Array.from(text);
+  for (let i = parts.length - 1; i >= 0; i--) if (CATEGORY_EMOJI_RE.test(parts[i])) return parts[i];
+  return null;
+}
+const inEmojiGroups = (ic) => EMOJI_GROUPS.some((g) => g.emojis.includes(ic));
 
 // Dialog zum Anlegen oder Bearbeiten einer Kategorie
 function CategoryEditor({ category, onClose, onSaved }) {
@@ -2906,6 +3289,30 @@ function CategoryEditor({ category, onClose, onSaved }) {
   const [color, setColor] = useState(category?.color || CATEGORY_COLORS[0]);
   const [group, setGroup] = useState(category?.group || 'Eigene');
   const [error, setError] = useState('');
+  const [tab, setTab] = useState(() => EMOJI_GROUPS.find((g) => g.emojis.includes(icon))?.id || EMOJI_GROUPS[0].id);
+  const [custom, setCustom] = useState(() => (inEmojiGroups(icon) ? '' : icon));
+  const emojiGroup = EMOJI_GROUPS.find((g) => g.id === tab) || EMOJI_GROUPS[0];
+  const customColor = !CATEGORY_PRESET_COLORS.includes(color);
+
+  // Eigenes Emoji über die Emoji-Tastatur des Geräts; Buchstaben werden ignoriert
+  const onCustom = (e) => {
+    const value = e.target.value;
+    const emoji = categoryEmojiFrom(value);
+    if (emoji) { setIcon(emoji); setCustom(emoji); } else if (!value.trim()) setCustom('');
+  };
+  const pickIcon = (ic) => { setIcon(ic); setCustom(''); };
+
+  const swatch = (c) => (
+    <button
+      type="button"
+      key={c}
+      className={`swatch ${c === color ? 'active' : ''}`}
+      style={{ background: c }}
+      onClick={() => setColor(c)}
+      aria-label={COLOR_NAMES[c] || c}
+      title={COLOR_NAMES[c] || c}
+    />
+  );
 
   const groups = Array.from(new Set([...CATEGORY_GROUPS, ...categories.map((c) => c.group)]));
 
@@ -2961,35 +3368,49 @@ function CategoryEditor({ category, onClose, onSaved }) {
 
         <div className="field">
           <span className="label">Symbol</span>
-          <div className="icon-picker">
-            {ICON_SUGGESTIONS.map((ic) => (
-              <button type="button" key={ic} className={`icon-choice ${ic === icon ? 'active' : ''}`} onClick={() => setIcon(ic)}>
+          <div className="emoji-current">
+            <span className="emoji-big" aria-hidden="true">{icon}</span>
+            <input
+              className="emoji-own"
+              value={custom}
+              onChange={onCustom}
+              placeholder="Eigenes Emoji 😊"
+              aria-label="Eigenes Emoji von der Tastatur"
+              autoComplete="off"
+              enterKeyHint="done"
+            />
+          </div>
+          <span className="muted tiny">
+            Jedes Emoji deines Geräts geht: ins Feld tippen und auf dem iPhone die 😊-Taste der Tastatur nutzen
+            (Mac: Ctrl + Cmd + Leertaste, Windows: Windows-Taste + Punkt).
+          </span>
+          <div className="emoji-tabs" role="tablist" aria-label="Emoji-Themen">
+            {EMOJI_GROUPS.map((g) => (
+              <button type="button" role="tab" key={g.id} aria-selected={g.id === tab} className={`chip chip-sm ${g.id === tab ? 'active' : ''}`} onClick={() => setTab(g.id)}>
+                {g.label}
+              </button>
+            ))}
+          </div>
+          <div className="icon-picker emoji-grid" role="tabpanel" aria-label={emojiGroup.label}>
+            {emojiGroup.emojis.map((ic) => (
+              <button type="button" key={ic} className={`icon-choice ${ic === icon ? 'active' : ''}`} onClick={() => pickIcon(ic)} aria-label={`Emoji ${ic}`}>
                 {ic}
               </button>
             ))}
-            <input
-              className="icon-input"
-              value={icon}
-              maxLength={4}
-              onChange={(e) => setIcon(e.target.value)}
-              aria-label="Eigenes Emoji"
-            />
           </div>
         </div>
 
         <div className="field">
           <span className="label">Farbe</span>
+          <span className="color-row-label">Hell</span>
+          <div className="color-picker">{CATEGORY_COLORS.map(swatch)}</div>
+          <span className="color-row-label">Dunkel</span>
           <div className="color-picker">
-            {CATEGORY_COLORS.map((c) => (
-              <button
-                type="button"
-                key={c}
-                className={`swatch ${c === color ? 'active' : ''}`}
-                style={{ background: c }}
-                onClick={() => setColor(c)}
-                aria-label={`Farbe ${c}`}
-              />
-            ))}
+            {CATEGORY_COLORS_DARK.map(swatch)}
+            <label className={`swatch swatch-custom ${customColor ? 'active' : ''}`} style={customColor ? { background: color } : undefined} title="Eigene Farbe">
+              <input type="color" value={/^#[0-9a-f]{6}$/i.test(color) ? color : '#4d0027'} onChange={(e) => setColor(e.target.value)} aria-label="Eigene Farbe wählen" />
+              {!customColor && <Icon name="plus" size={14} />}
+            </label>
           </div>
         </div>
 
@@ -4307,6 +4728,7 @@ function CookingModePage({ id, query }) {
 
 
 
+
 const emptyIngredient = () => ({ id: uid(), amountText: '', unit: 'g', name: '' });
 const emptyStep = () => ({ id: uid(), text: '' });
 
@@ -4356,6 +4778,28 @@ function Section({ number, title, hint, children }) {
   );
 }
 
+function MicButton({ active, onClick }) {
+  return (
+    <button type="button" className={`btn btn-sm mic-btn ${active ? 'recording' : 'btn-ghost'}`} onClick={onClick} aria-pressed={active}>
+      {active ? <><span className="rec-dot" aria-hidden="true" /> Aufnahme beenden</> : <><Icon name="mic" size={16} /> Einsprechen</>}
+    </button>
+  );
+}
+
+function DictationLive({ interim, hint }) {
+  return (
+    <div className="dictation-live">
+      <span className="rec-dot" aria-hidden="true" />
+      <div className="dictation-text">
+        <strong role="status">Ich höre zu …</strong>
+        {interim && <span className="dictation-interim">{interim}</span>}
+        <span className="muted tiny">{hint} Den Text kannst du jederzeit oben korrigieren.</span>
+        <span className="muted tiny">Die Erkennung übernimmt dein Browser (Chrome und Edge schicken die Aufnahme dafür an Google bzw. Microsoft).</span>
+      </div>
+    </div>
+  );
+}
+
 function RecipeFormPage({ id }) {
   const { recipes, categories, addRecipe, updateRecipe, toast, loading } = useStore();
   const existing = id ? recipes.find((r) => r.id === id) : null;
@@ -4373,6 +4817,11 @@ function RecipeFormPage({ id }) {
   const [framing, setFraming] = useState(null); // { src, initial }
   const titleRef = useRef(null);
   const fileRef = useRef(null);
+  // Spracheingabe: Erkanntes landet im Textfeld unter „Aus Text einfügen“ und bleibt dort bearbeitbar
+  const dictation = useDictation({
+    onText: (key, text) => setBulk((b) => (b[key] === null ? b : { ...b, [key]: appendSpoken(key, b[key], text) })),
+    onError: (msg) => toast(msg, 'error'),
+  });
 
   const dirty = JSON.stringify(form) !== JSON.stringify(initial);
   const dirtyRef = useRef(dirty);
@@ -4469,8 +4918,29 @@ function RecipeFormPage({ id }) {
     setImageBusy(false);
   };
 
+  const toggleDictation = (key) => {
+    if (dictation.active === key) return dictation.stop();
+    // Neue Aufnahme bei der Zubereitung beginnt mit einem neuen Schritt
+    setBulk((b) => {
+      const text = b[key] ?? '';
+      return { ...b, [key]: key === 'steps' && text && !text.endsWith('\n') ? `${text}\n` : text };
+    });
+    dictation.start(key);
+  };
+
+  const toggleBulk = (key) => {
+    if (bulk[key] !== null && dictation.active === key) dictation.stop();
+    setBulk((b) => ({ ...b, [key]: b[key] === null ? '' : null }));
+  };
+
   const applyBulk = (key) => {
-    const lines = (bulk[key] || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    let text = bulk[key] || '';
+    if (dictation.active === key) {
+      // Was gerade noch erkannt wird, nicht verlieren
+      if (dictation.interim) text = appendSpoken(key, text, dictation.interim);
+      dictation.stop();
+    }
+    const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
     if (!lines.length) return setBulk((b) => ({ ...b, [key]: null }));
     const items = key === 'ingredients'
       ? lines.map(parseIngredientLine).filter(Boolean).map((p) => ({
@@ -4683,13 +5153,17 @@ function RecipeFormPage({ id }) {
           <button type="button" className="btn btn-outline btn-sm" onClick={() => set('ingredients', [...form.ingredients, emptyIngredient()])}>
             <Icon name="plus" size={16} /> Zutat hinzufügen
           </button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setBulk((b) => ({ ...b, ingredients: b.ingredients === null ? '' : null }))}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => toggleBulk('ingredients')}>
             <Icon name="note" size={16} /> Aus Text einfügen
           </button>
+          <MicButton active={dictation.active === 'ingredients'} onClick={() => toggleDictation('ingredients')} />
         </div>
         {bulk.ingredients !== null && (
           <div className="bulk">
-            <textarea rows={5} autoFocus value={bulk.ingredients} onChange={(e) => setBulk((b) => ({ ...b, ingredients: e.target.value }))} placeholder={'Eine Zutat pro Zeile, z. B.\n200 g Spaghetti\n2 EL Olivenöl\nSalz nach Geschmack'} />
+            <textarea rows={5} autoFocus={dictation.active !== 'ingredients'} value={bulk.ingredients} onChange={(e) => setBulk((b) => ({ ...b, ingredients: e.target.value }))} placeholder={dictation.active === 'ingredients' ? 'Sprich jetzt, z. B. „200 Gramm Spaghetti, zwei Esslöffel Olivenöl, Salz“ …' : 'Eine Zutat pro Zeile, z. B.\n200 g Spaghetti\n2 EL Olivenöl\nSalz nach Geschmack'} />
+            {dictation.active === 'ingredients' && (
+              <DictationLive interim={dictation.interim} hint="Zähl die Zutaten nacheinander auf – mit kurzer Pause oder „Komma“ dazwischen." />
+            )}
             <button type="button" className="btn btn-primary btn-sm" onClick={() => applyBulk('ingredients')}>Übernehmen & prüfen</button>
           </div>
         )}
@@ -4713,13 +5187,17 @@ function RecipeFormPage({ id }) {
           <button type="button" className="btn btn-outline btn-sm" onClick={() => set('steps', [...form.steps, emptyStep()])}>
             <Icon name="plus" size={16} /> Schritt hinzufügen
           </button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setBulk((b) => ({ ...b, steps: b.steps === null ? '' : null }))}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => toggleBulk('steps')}>
             <Icon name="note" size={16} /> Aus Text einfügen
           </button>
+          <MicButton active={dictation.active === 'steps'} onClick={() => toggleDictation('steps')} />
         </div>
         {bulk.steps !== null && (
           <div className="bulk">
-            <textarea rows={5} autoFocus value={bulk.steps} onChange={(e) => setBulk((b) => ({ ...b, steps: e.target.value }))} placeholder={'Ein Schritt pro Zeile …'} />
+            <textarea rows={5} autoFocus={dictation.active !== 'steps'} value={bulk.steps} onChange={(e) => setBulk((b) => ({ ...b, steps: e.target.value }))} placeholder={dictation.active === 'steps' ? 'Sprich jetzt, z. B. „Zwiebeln schälen und würfeln – nächster Schritt – in Öl anbraten“ …' : 'Ein Schritt pro Zeile …'} />
+            {dictation.active === 'steps' && (
+              <DictationLive interim={dictation.interim} hint="Sag „nächster Schritt“, um einen neuen Schritt zu beginnen." />
+            )}
             <button type="button" className="btn btn-primary btn-sm" onClick={() => applyBulk('steps')}>Übernehmen & prüfen</button>
           </div>
         )}
@@ -4768,12 +5246,12 @@ function RecipeFormPage({ id }) {
 
 
 
+// Farbschemas – die eigentlichen Farben stehen in styles.css (:root bzw. :root[data-accent="…"])
 const ACCENTS = {
-  olive: { label: 'Olivgrün', color: '#aab86c', ink: '#f3f5e8', fill: '#5c692b', glow: 'rgb(111 125 54 / 0.55)' },
-  lime: { label: 'Limette', color: '#b5e655', ink: '#1b2606' },
-  mint: { label: 'Mintgrün', color: '#5fd3a3', ink: '#06231a' },
-  burgundy: { label: 'Burgundy', color: '#d8607a', ink: '#ffffff' },
+  olive: { label: 'Olivgrün', swatch: '#5c692b', bg: '#0a0d09' },
+  burgundy: { label: 'Burgundy', swatch: '#4d0027', bg: '#0a0708' },
 };
+const accentKey = (key) => (ACCENTS[key] ? key : 'olive');
 
 function Toggle({ checked, onChange, label, hint }) {
   return (
@@ -4842,16 +5320,16 @@ function SettingsPage() {
         <h2>Darstellung</h2>
         <div className="setting-row">
           <div>
-            <strong>Akzentfarbe</strong>
-            <p className="muted small">Für Hauptaktionen, aktive Filter und Hinweise.</p>
+            <strong>Farbschema</strong>
+            <p className="muted small">Für Buttons, Hervorhebungen und den Hintergrund.</p>
           </div>
         </div>
         <div className="accent-options">
           {Object.entries(ACCENTS).map(([key, a]) => (
-            <button key={key} className={`accent-option ${settings.accent === key ? 'active' : ''}`} onClick={() => updateSettings({ accent: key })} aria-pressed={settings.accent === key}>
-              <span className="swatch" style={{ background: a.fill || a.color }} />
+            <button key={key} className={`accent-option ${accentKey(settings.accent) === key ? 'active' : ''}`} onClick={() => updateSettings({ accent: key })} aria-pressed={accentKey(settings.accent) === key}>
+              <span className="swatch" style={{ background: a.swatch }} />
               {a.label}
-              {settings.accent === key && <Icon name="check" size={16} />}
+              {accentKey(settings.accent) === key && <Icon name="check" size={16} />}
             </button>
           ))}
         </div>
@@ -5869,14 +6347,11 @@ function Shell() {
   const { path, query } = useLocation();
   const { settings } = useStore();
 
-  // Akzentfarbe als CSS-Variablen setzen
+  // Farbschema: die Farben selbst stehen in styles.css unter :root[data-accent="…"]
   useEffect(() => {
-    const a = ACCENTS[settings.accent] || ACCENTS.olive;
-    document.documentElement.style.setProperty('--accent', a.color);
-    document.documentElement.style.setProperty('--accent-ink', a.ink);
-    // gefüllte Flächen: eigener Verlauf, falls definiert, sonst die Akzentfarbe
-    document.documentElement.style.setProperty('--accent-fill', a.fill || a.color);
-    document.documentElement.style.setProperty('--accent-glow', a.glow || a.color);
+    const key = accentKey(settings.accent); // frühere Auswahl Limette/Mintgrün → Olivgrün
+    document.documentElement.dataset.accent = key;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ACCENTS[key].bg);
   }, [settings.accent]);
 
   const cook = matchRoute('/rezept/:id/kochen', path);

@@ -9,7 +9,7 @@ import HomePage from './pages/HomePage.jsx';
 import RecipesPage from './pages/RecipesPage.jsx';
 import CategoriesPage from './pages/CategoriesPage.jsx';
 import ShoppingListPage from './pages/ShoppingListPage.jsx';
-import SettingsPage, { ACCENTS } from './pages/SettingsPage.jsx';
+import SettingsPage, { ACCENTS, accentKey } from './pages/SettingsPage.jsx';
 import RecipeDetailPage from './pages/RecipeDetailPage.jsx';
 import RecipeFormPage from './pages/RecipeFormPage.jsx';
 import CookingModePage from './pages/CookingModePage.jsx';
@@ -48,14 +48,11 @@ function Shell() {
   const { path, query } = useLocation();
   const { settings } = useStore();
 
-  // Akzentfarbe als CSS-Variablen setzen
+  // Farbschema: die Farben selbst stehen in styles.css unter :root[data-accent="…"]
   useEffect(() => {
-    const a = ACCENTS[settings.accent] || ACCENTS.olive;
-    document.documentElement.style.setProperty('--accent', a.color);
-    document.documentElement.style.setProperty('--accent-ink', a.ink);
-    // gefüllte Flächen: eigener Verlauf, falls definiert, sonst die Akzentfarbe
-    document.documentElement.style.setProperty('--accent-fill', a.fill || a.color);
-    document.documentElement.style.setProperty('--accent-glow', a.glow || a.color);
+    const key = accentKey(settings.accent); // frühere Auswahl Limette/Mintgrün → Olivgrün
+    document.documentElement.dataset.accent = key;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ACCENTS[key].bg);
   }, [settings.accent]);
 
   const cook = matchRoute('/rezept/:id/kochen', path);

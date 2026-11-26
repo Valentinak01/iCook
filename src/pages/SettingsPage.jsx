@@ -6,12 +6,12 @@ import { usePermissions } from '../lib/auth.jsx';
 import { Link } from '../router.jsx';
 import { downloadFile } from '../utils.js';
 
+// Farbschemas – die eigentlichen Farben stehen in styles.css (:root bzw. :root[data-accent="…"])
 export const ACCENTS = {
-  olive: { label: 'Olivgrün', color: '#aab86c', ink: '#f3f5e8', fill: '#5c692b', glow: 'rgb(111 125 54 / 0.55)' },
-  lime: { label: 'Limette', color: '#b5e655', ink: '#1b2606' },
-  mint: { label: 'Mintgrün', color: '#5fd3a3', ink: '#06231a' },
-  burgundy: { label: 'Burgundy', color: '#d8607a', ink: '#ffffff' },
+  olive: { label: 'Olivgrün', swatch: '#5c692b', bg: '#0a0d09' },
+  burgundy: { label: 'Burgundy', swatch: '#4d0027', bg: '#0a0708' },
 };
+export const accentKey = (key) => (ACCENTS[key] ? key : 'olive');
 
 function Toggle({ checked, onChange, label, hint }) {
   return (
@@ -80,16 +80,16 @@ export default function SettingsPage() {
         <h2>Darstellung</h2>
         <div className="setting-row">
           <div>
-            <strong>Akzentfarbe</strong>
-            <p className="muted small">Für Hauptaktionen, aktive Filter und Hinweise.</p>
+            <strong>Farbschema</strong>
+            <p className="muted small">Für Buttons, Hervorhebungen und den Hintergrund.</p>
           </div>
         </div>
         <div className="accent-options">
           {Object.entries(ACCENTS).map(([key, a]) => (
-            <button key={key} className={`accent-option ${settings.accent === key ? 'active' : ''}`} onClick={() => updateSettings({ accent: key })} aria-pressed={settings.accent === key}>
-              <span className="swatch" style={{ background: a.fill || a.color }} />
+            <button key={key} className={`accent-option ${accentKey(settings.accent) === key ? 'active' : ''}`} onClick={() => updateSettings({ accent: key })} aria-pressed={accentKey(settings.accent) === key}>
+              <span className="swatch" style={{ background: a.swatch }} />
               {a.label}
-              {settings.accent === key && <Icon name="check" size={16} />}
+              {accentKey(settings.accent) === key && <Icon name="check" size={16} />}
             </button>
           ))}
         </div>
